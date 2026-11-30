@@ -55,9 +55,10 @@ class ProgressWidgetViewsFactory(
   }
 
   override fun getViewAt(position: Int) =
-    when (val item = adapterItems[position]) {
+    when (val item = adapterItems.getOrNull(position)) {
       is ProgressListItem.Episode -> createItemRemoteView(item)
       is ProgressListItem.Header -> createHeaderRemoteView(item)
+      null -> getLoadingView()
       else -> throw IllegalStateException()
     }
 
@@ -203,7 +204,7 @@ class ProgressWidgetViewsFactory(
     }
   }
 
-  override fun getItemId(position: Int) = adapterItems[position].show.traktId
+  override fun getItemId(position: Int) = adapterItems.getOrNull(position)?.show?.traktId ?: position.toLong()
 
   override fun getLoadingView() = RemoteViews(context.packageName, R.layout.widget_loading_item)
 

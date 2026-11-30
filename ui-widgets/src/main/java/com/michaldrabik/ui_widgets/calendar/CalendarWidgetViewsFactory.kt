@@ -62,7 +62,8 @@ class CalendarWidgetViewsFactory(
   }
 
   override fun getViewAt(position: Int) =
-    when (val item = adapterItems[position]) {
+    when (val item = adapterItems.getOrNull(position)) {
+      null -> getLoadingView()
       is CalendarListItem.Episode -> createItemRemoteView(item)
       is CalendarListItem.Header -> createHeaderRemoteView(item, showIcon = position == 0)
       is CalendarListItem.Filters -> throw IllegalStateException("Filters should not be in the widget")
@@ -194,7 +195,7 @@ class CalendarWidgetViewsFactory(
     }
   }
 
-  override fun getItemId(position: Int) = adapterItems[position].show.traktId
+  override fun getItemId(position: Int) = adapterItems.getOrNull(position)?.show?.traktId ?: position.toLong()
 
   override fun getLoadingView() = RemoteViews(context.packageName, R.layout.widget_loading_item)
 

@@ -47,7 +47,7 @@ class ProgressMoviesWidgetViewsFactory(
   }
 
   override fun getViewAt(position: Int): RemoteViews {
-    val item = adapterItems[position] as ProgressMovieListItem.MovieItem
+    val item = adapterItems.getOrNull(position) as? ProgressMovieListItem.MovieItem ?: return getLoadingView()
     return createItemRemoteView(item)
   }
 
@@ -119,7 +119,7 @@ class ProgressMoviesWidgetViewsFactory(
     }
   }
 
-  override fun getItemId(position: Int) = adapterItems[position].movie.traktId
+  override fun getItemId(position: Int) = adapterItems.getOrNull(position)?.movie?.traktId ?: position.toLong()
 
   override fun getLoadingView() = RemoteViews(context.packageName, R.layout.widget_loading_item)
 
