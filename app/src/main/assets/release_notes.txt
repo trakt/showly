@@ -1,2 +1,3 @@
-* Fix issue with external ratings not loading correctly
+* Refreshed bottom menu design
+* Stability fixes for widgets, sorting and app shortcuts
 * Dependencies and libraries updates
