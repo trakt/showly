@@ -405,7 +405,7 @@ class ProgressMainFragment :
 
       if (binding.progressMainTabs.translationY != 0F) {
         resetTranslations()
-        requireView().postDelayed({ onScrollReset() }, TRANSLATION_DURATION)
+        requireView().postDelayed({ if (view != null) onScrollReset() }, TRANSLATION_DURATION)
       }
 
       currentPage = position
