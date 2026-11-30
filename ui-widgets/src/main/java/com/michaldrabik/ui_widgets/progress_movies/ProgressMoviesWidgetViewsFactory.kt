@@ -34,11 +34,15 @@ class ProgressMoviesWidgetViewsFactory(
   private val adapterItems by lazy { mutableListOf<ProgressMovieListItem>() }
 
   override fun onDataSetChanged() {
-    runBlocking {
-      val items = loadItemsCase
-        .loadItems("")
-        .filterIsInstance<ProgressMovieListItem.MovieItem>()
-      adapterItems.replace(items)
+    try {
+      runBlocking {
+        val items = loadItemsCase
+          .loadItems("")
+          .filterIsInstance<ProgressMovieListItem.MovieItem>()
+        adapterItems.replace(items)
+      }
+    } catch (_: InterruptedException) {
+      Thread.currentThread().interrupt()
     }
   }
 

@@ -46,13 +46,18 @@ class CalendarWidgetViewsFactory(
   private val adapterItems = mutableListOf<CalendarListItem>()
 
   override fun onDataSetChanged() {
-    runBlocking {
-      mode = settingsRepository.widgets.getWidgetCalendarMode(Mode.SHOWS, widgetId)
-      val items = when (mode) {
-        PRESENT_FUTURE -> calendarFutureCase.loadItems(withFilters = false)
-        RECENTS -> calendarRecentsCase.loadItems(withFilters = false)
+    try {
+      runBlocking {
+        val newMode = settingsRepository.widgets.getWidgetCalendarMode(Mode.SHOWS, widgetId)
+        val items = when (newMode) {
+          PRESENT_FUTURE -> calendarFutureCase.loadItems(withFilters = false)
+          RECENTS -> calendarRecentsCase.loadItems(withFilters = false)
+        }
+        mode = newMode
+        adapterItems.replace(items)
       }
-      adapterItems.replace(items)
+    } catch (_: InterruptedException) {
+      Thread.currentThread().interrupt()
     }
   }
 

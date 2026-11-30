@@ -42,11 +42,15 @@ class ProgressWidgetViewsFactory(
   private val durationPrinter by lazy { DurationPrinter(context.applicationContext) }
 
   override fun onDataSetChanged() {
-    runBlocking {
-      val items = itemsCase
-        .loadWidgetItems()
-        .filterNot { it is ProgressListItem.Filters }
-      adapterItems.replace(items)
+    try {
+      runBlocking {
+        val items = itemsCase
+          .loadWidgetItems()
+          .filterNot { it is ProgressListItem.Filters }
+        adapterItems.replace(items)
+      }
+    } catch (_: InterruptedException) {
+      Thread.currentThread().interrupt()
     }
   }
 
