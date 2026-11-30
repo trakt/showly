@@ -15,7 +15,7 @@ object Logger {
     source: String,
   ) {
     if (error is CancellationException) return
-    if (error is IOException && error.message == "Canceled" || error.cause?.message == "Canceled") return
+    if ((error is IOException && error.message == "Canceled") || error.cause?.message == "Canceled") return
     if (error is UnknownHostException) return
     if (error is HttpException) {
       recordHttpError(error, source)
@@ -55,7 +55,7 @@ object Logger {
     return try {
       this.writeTo(buffer)
       buffer.readUtf8()
-    } catch (error: Throwable) {
+    } catch (_: Throwable) {
       null
     } finally {
       buffer.closeQuietly()

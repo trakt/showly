@@ -445,8 +445,9 @@ class MainActivity :
         binding.bottomMenuView.binding.bottomNavigationView.selectedItemId = R.id.menuCollection
       }
 
-      intent.extras?.containsKey("extraShortcutSearch") == true ->
+      intent.extras?.containsKey("extraShortcutSearch") == true -> {
         handleSearchWidgetClick(null)
+      }
     }
   }
 
