@@ -1,5 +1,6 @@
 package com.michaldrabik.ui_lists.details.helpers
 
+import com.michaldrabik.common.extensions.randomOrderComparator
 import com.michaldrabik.ui_lists.details.recycler.ListDetailsItem
 import com.michaldrabik.ui_model.SortOrder
 import com.michaldrabik.ui_model.SortOrder.DATE_ADDED
@@ -12,7 +13,6 @@ import com.michaldrabik.ui_model.SortOrder.USER_RATING
 import com.michaldrabik.ui_model.SortType
 import com.michaldrabik.ui_model.SortType.ASCENDING
 import com.michaldrabik.ui_model.SortType.DESCENDING
-import java.util.UUID
 import javax.inject.Inject
 
 class ListDetailsSorter @Inject constructor() {
@@ -48,7 +48,7 @@ class ListDetailsSorter @Inject constructor() {
         compareBy { it.listedAt }
       }
       RANDOM -> {
-        compareBy { UUID.randomUUID() }
+        randomOrderComparator<ListDetailsItem>()
       }
       else -> {
         throw IllegalStateException("Invalid sort order")
@@ -78,7 +78,7 @@ class ListDetailsSorter @Inject constructor() {
         compareByDescending { it.listedAt }
       }
       RANDOM -> {
-        compareBy { UUID.randomUUID() }
+        randomOrderComparator<ListDetailsItem>()
       }
       else -> {
         throw IllegalStateException("Invalid sort order")

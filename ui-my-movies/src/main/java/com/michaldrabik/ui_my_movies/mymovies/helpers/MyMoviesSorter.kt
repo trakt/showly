@@ -1,5 +1,6 @@
 package com.michaldrabik.ui_my_movies.mymovies.helpers
 
+import com.michaldrabik.common.extensions.randomOrderComparator
 import com.michaldrabik.ui_model.SortOrder
 import com.michaldrabik.ui_model.SortOrder.DATE_ADDED
 import com.michaldrabik.ui_model.SortOrder.NAME
@@ -12,7 +13,6 @@ import com.michaldrabik.ui_model.SortType
 import com.michaldrabik.ui_model.SortType.ASCENDING
 import com.michaldrabik.ui_model.SortType.DESCENDING
 import com.michaldrabik.ui_my_movies.mymovies.recycler.MyMoviesItem
-import java.util.UUID
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -50,7 +50,7 @@ class MyMoviesSorter @Inject constructor() {
         compareBy<MyMoviesItem> { it.movie.year }.thenBy { it.movie.released }
       }
       RANDOM -> {
-        compareBy { UUID.randomUUID() }
+        randomOrderComparator<MyMoviesItem>()
       }
       else -> {
         throw IllegalStateException("Invalid sort order")
@@ -80,7 +80,7 @@ class MyMoviesSorter @Inject constructor() {
         compareByDescending<MyMoviesItem> { it.movie.year }.thenByDescending { it.movie.released }
       }
       RANDOM -> {
-        compareBy { UUID.randomUUID() }
+        randomOrderComparator<MyMoviesItem>()
       }
       else -> {
         throw IllegalStateException("Invalid sort order")

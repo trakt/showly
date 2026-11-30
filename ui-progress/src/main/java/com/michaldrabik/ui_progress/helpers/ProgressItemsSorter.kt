@@ -1,5 +1,6 @@
 package com.michaldrabik.ui_progress.helpers
 
+import com.michaldrabik.common.extensions.randomOrderComparator
 import com.michaldrabik.common.extensions.toMillis
 import com.michaldrabik.ui_model.SortOrder
 import com.michaldrabik.ui_model.SortOrder.EPISODES_LEFT
@@ -14,7 +15,6 @@ import com.michaldrabik.ui_model.SortType.ASCENDING
 import com.michaldrabik.ui_model.SortType.DESCENDING
 import com.michaldrabik.ui_progress.progress.recycler.ProgressListItem
 import java.util.Locale
-import java.util.UUID
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -51,7 +51,7 @@ class ProgressItemsSorter @Inject constructor() {
         compareBy<ProgressListItem.Episode> { it.totalCount - it.watchedCount }.thenBy { getTitle(it) }
       }
       RANDOM -> {
-        compareBy { UUID.randomUUID() }
+        randomOrderComparator<ProgressListItem.Episode>()
       }
       else -> {
         throw IllegalStateException("Invalid sort order")
@@ -83,7 +83,7 @@ class ProgressItemsSorter @Inject constructor() {
         }.thenBy { getTitle(it) }
       }
       RANDOM -> {
-        compareBy { UUID.randomUUID() }
+        randomOrderComparator<ProgressListItem.Episode>()
       }
       else -> {
         throw IllegalStateException("Invalid sort order")

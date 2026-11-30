@@ -1,5 +1,6 @@
 package com.michaldrabik.ui_my_shows.watchlist.helpers
 
+import com.michaldrabik.common.extensions.randomOrderComparator
 import com.michaldrabik.ui_model.SortOrder
 import com.michaldrabik.ui_model.SortOrder.DATE_ADDED
 import com.michaldrabik.ui_model.SortOrder.NAME
@@ -11,7 +12,6 @@ import com.michaldrabik.ui_model.SortType
 import com.michaldrabik.ui_model.SortType.ASCENDING
 import com.michaldrabik.ui_model.SortType.DESCENDING
 import com.michaldrabik.ui_my_shows.common.recycler.CollectionListItem
-import java.util.UUID
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -46,7 +46,7 @@ class WatchlistItemSorter @Inject constructor() {
         compareBy<CollectionListItem.ShowItem> { it.show.firstAired }.thenBy { it.show.year }
       }
       RANDOM -> {
-        compareBy { UUID.randomUUID() }
+        randomOrderComparator<CollectionListItem.ShowItem>()
       }
       else -> {
         throw IllegalStateException("Invalid sort order")
@@ -75,7 +75,7 @@ class WatchlistItemSorter @Inject constructor() {
         }.thenByDescending { it.show.year }
       }
       RANDOM -> {
-        compareBy { UUID.randomUUID() }
+        randomOrderComparator<CollectionListItem.ShowItem>()
       }
       else -> {
         throw IllegalStateException("Invalid sort order")
