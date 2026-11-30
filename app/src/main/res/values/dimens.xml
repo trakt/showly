@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <dimen name="welcomeDialogSpace">@dimen/spaceBig</dimen>
-  <dimen name="bottomMenuHorizontalPadding">20dp</dimen>
+  <dimen name="bottomMenuHorizontalPadding">28dp</dimen>
 
   <item name="tipModeMenuRatio" format="float" type="dimen">0.25</item>
   <item name="tipDiscoverRatio" format="float" type="dimen">0.57</item>

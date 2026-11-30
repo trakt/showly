@@ -8,5 +8,5 @@
     android:width="1dp"
     android:color="?attr/colorBottomMenuSeparator"
     />
-  <corners android:radius="@dimen/spaceNormal" />
+  <corners android:radius="100dp" />
 </shape>

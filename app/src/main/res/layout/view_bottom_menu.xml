@@ -19,7 +19,7 @@
     app:backgroundTint="@color/colorTransparent"
     app:itemActiveIndicatorStyle="@style/ShowlyBottomBar.Indicator"
     app:itemIconTint="@drawable/selector_bottom_menu"
-    app:itemPaddingBottom="@dimen/spaceMedium"
+    app:itemPaddingBottom="10dp"
     app:itemRippleColor="@null"
     app:itemTextColor="@drawable/selector_bottom_menu"
     app:labelVisibilityMode="labeled"
