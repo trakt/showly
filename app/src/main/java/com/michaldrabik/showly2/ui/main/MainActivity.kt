@@ -113,7 +113,7 @@ class MainActivity :
     setupNetworkObserver()
 
     restoreState(savedInstanceState)
-    onNewIntent(intent)
+    handleIntent(intent, handleShortcut = savedInstanceState == null)
   }
 
   override fun onStart() {
@@ -128,7 +128,14 @@ class MainActivity :
 
   override fun onNewIntent(intent: Intent?) {
     super.onNewIntent(intent)
-    handleAppShortcut(intent)
+    handleIntent(intent)
+  }
+
+  private fun handleIntent(
+    intent: Intent?,
+    handleShortcut: Boolean = true,
+  ) {
+    if (handleShortcut) handleAppShortcut(intent)
     handleNotification(intent?.extras) { hideNavigation(false) }
     handleTraktAuthorization(intent?.data)
     handleDeepLink(intent)
@@ -438,15 +445,8 @@ class MainActivity :
         binding.bottomMenuView.binding.bottomNavigationView.selectedItemId = R.id.menuCollection
       }
 
-      intent.extras?.containsKey("extraShortcutSearch") == true -> {
-        binding.bottomMenuView.binding.bottomNavigationView.selectedItemId = R.id.menuDiscover
-        val action = when (viewModel.getMode()) {
-          SHOWS -> R.id.actionDiscoverFragmentToSearchFragment
-          MOVIES -> R.id.actionDiscoverMoviesFragmentToSearchFragment
-          else -> throw IllegalStateException()
-        }
-        findNavControl()?.navigate(action)
-      }
+      intent.extras?.containsKey("extraShortcutSearch") == true ->
+        handleSearchWidgetClick(null)
     }
   }
 
@@ -487,21 +487,18 @@ class MainActivity :
     when (viewModel.getMode()) {
       SHOWS -> R.id.actionNavigateDiscoverFragment
       MOVIES -> R.id.actionNavigateDiscoverMoviesFragment
-      else -> throw IllegalStateException()
     }
 
   private fun getMenuCollectionAction() =
     when (viewModel.getMode()) {
       SHOWS -> R.id.actionNavigateFollowedShowsFragment
       MOVIES -> R.id.actionNavigateFollowedMoviesFragment
-      else -> throw IllegalStateException()
     }
 
-  private fun getMenuProgressAction() =
+  private fun getMenuProgressAction(): Int =
     when (viewModel.getMode()) {
       SHOWS -> R.id.actionNavigateProgressFragment
       MOVIES -> R.id.actionNavigateProgressMoviesFragment
-      else -> throw IllegalStateException()
     }
 
   private fun handleDeepLink(intent: Intent?) {
