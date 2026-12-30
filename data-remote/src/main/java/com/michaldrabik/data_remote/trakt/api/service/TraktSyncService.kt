@@ -4,6 +4,7 @@ import com.michaldrabik.data_remote.trakt.model.RatingResultEpisode
 import com.michaldrabik.data_remote.trakt.model.RatingResultMovie
 import com.michaldrabik.data_remote.trakt.model.RatingResultSeason
 import com.michaldrabik.data_remote.trakt.model.RatingResultShow
+import com.michaldrabik.data_remote.trakt.model.RatingSyncResult
 import com.michaldrabik.data_remote.trakt.model.SyncActivity
 import com.michaldrabik.data_remote.trakt.model.SyncExportRequest
 import com.michaldrabik.data_remote.trakt.model.SyncHistoryItem
@@ -68,7 +69,7 @@ interface TraktSyncService {
   @POST("sync/ratings")
   suspend fun postRating(
     @Body request: RatingRequest,
-  )
+  ): RatingSyncResult
 
   @POST("sync/ratings/remove")
   suspend fun postRemoveRating(

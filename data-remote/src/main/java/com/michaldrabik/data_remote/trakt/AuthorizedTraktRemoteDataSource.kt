@@ -9,6 +9,7 @@ import com.michaldrabik.data_remote.trakt.model.RatingResultEpisode
 import com.michaldrabik.data_remote.trakt.model.RatingResultMovie
 import com.michaldrabik.data_remote.trakt.model.RatingResultSeason
 import com.michaldrabik.data_remote.trakt.model.RatingResultShow
+import com.michaldrabik.data_remote.trakt.model.RatingSyncResult
 import com.michaldrabik.data_remote.trakt.model.Season
 import com.michaldrabik.data_remote.trakt.model.Show
 import com.michaldrabik.data_remote.trakt.model.SyncActivity
@@ -119,25 +120,25 @@ interface AuthorizedTraktRemoteDataSource {
     movie: Movie,
     rating: Int,
     ratedAt: String,
-  )
+  ): RatingSyncResult
 
   suspend fun postRating(
     show: Show,
     rating: Int,
     ratedAt: String,
-  )
+  ): RatingSyncResult
 
   suspend fun postRating(
     episode: Episode,
     rating: Int,
     ratedAt: String,
-  )
+  ): RatingSyncResult
 
   suspend fun postRating(
     season: Season,
     rating: Int,
     ratedAt: String,
-  )
+  ): RatingSyncResult
 
   suspend fun fetchShowsRatings(): List<RatingResultShow>
 

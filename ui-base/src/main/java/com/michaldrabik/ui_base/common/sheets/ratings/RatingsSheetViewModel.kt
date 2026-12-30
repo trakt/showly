@@ -4,7 +4,9 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.michaldrabik.common.errors.ErrorHelper
 import com.michaldrabik.common.errors.ShowlyError.CoroutineCancellation
+import com.michaldrabik.common.errors.ShowlyError.NotWatchedError
 import com.michaldrabik.common.errors.ShowlyError.UnauthorizedError
+import com.michaldrabik.common.errors.ShowlyError.WatchNotSyncedError
 import com.michaldrabik.ui_base.R
 import com.michaldrabik.ui_base.common.sheets.ratings.RatingsBottomSheet.Options.Operation
 import com.michaldrabik.ui_base.common.sheets.ratings.RatingsBottomSheet.Options.Type
@@ -106,6 +108,8 @@ class RatingsSheetViewModel @Inject constructor(
     when (ErrorHelper.parse(error)) {
       is CoroutineCancellation -> throw error
       is UnauthorizedError -> messageChannel.send(MessageEvent.Error(R.string.errorTraktAuthorization))
+      is NotWatchedError -> messageChannel.send(MessageEvent.Error(R.string.errorRateNotWatched))
+      is WatchNotSyncedError -> messageChannel.send(MessageEvent.Error(R.string.errorRateWatchNotSynced))
       else -> messageChannel.send(MessageEvent.Error(R.string.errorGeneral))
     }
   }

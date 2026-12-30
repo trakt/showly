@@ -8,6 +8,7 @@ import com.michaldrabik.data_local.LocalDataSource
 import com.michaldrabik.data_local.database.model.Rating
 import com.michaldrabik.data_remote.trakt.AuthorizedTraktRemoteDataSource
 import com.michaldrabik.repository.mappers.Mappers
+import com.michaldrabik.repository.ratings.WatchedRatingSender
 import com.michaldrabik.ui_model.Movie
 import com.michaldrabik.ui_model.TraktRating
 import java.time.temporal.ChronoUnit.SECONDS
@@ -20,6 +21,7 @@ class MoviesRatingsRepository @Inject constructor(
   private val remoteSource: AuthorizedTraktRemoteDataSource,
   private val localSource: LocalDataSource,
   private val mappers: Mappers,
+  private val ratingSender: WatchedRatingSender,
 ) {
 
   companion object {
@@ -74,10 +76,15 @@ class MoviesRatingsRepository @Inject constructor(
   ) {
     val ratedAt = nowUtc()
     if (withSync) {
-      remoteSource.postRating(
-        mappers.movie.toNetwork(movie),
-        rating,
-        dateIsoStringFromMillis(ratedAt.toMillis()),
+      ratingSender.send(
+        isWatchedLocally = { localSource.myMovies.checkExists(movie.traktId) },
+        postRating = {
+          remoteSource.postRating(
+            mappers.movie.toNetwork(movie),
+            rating,
+            dateIsoStringFromMillis(ratedAt.toMillis()),
+          )
+        },
       )
     }
     val entity = mappers.userRatings.toDatabaseMovie(movie, rating, ratedAt)

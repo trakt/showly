@@ -8,6 +8,7 @@ import com.michaldrabik.data_local.LocalDataSource
 import com.michaldrabik.data_local.database.model.Rating
 import com.michaldrabik.data_remote.trakt.AuthorizedTraktRemoteDataSource
 import com.michaldrabik.repository.mappers.Mappers
+import com.michaldrabik.repository.ratings.WatchedRatingSender
 import com.michaldrabik.ui_model.Episode
 import com.michaldrabik.ui_model.Season
 import com.michaldrabik.ui_model.Show
@@ -26,6 +27,7 @@ class ShowsRatingsRepository @Inject constructor(
   private val remoteSource: AuthorizedTraktRemoteDataSource,
   private val localSource: LocalDataSource,
   private val mappers: Mappers,
+  private val ratingSender: WatchedRatingSender,
 ) {
 
   companion object {
@@ -175,10 +177,15 @@ class ShowsRatingsRepository @Inject constructor(
   ) {
     val ratedAt = nowUtc()
     if (withSync) {
-      remoteSource.postRating(
-        mappers.show.toNetwork(show),
-        rating,
-        dateIsoStringFromMillis(ratedAt.toMillis()),
+      ratingSender.send(
+        isWatchedLocally = { localSource.episodes.getAllByShowId(show.traktId).any { it.isWatched } },
+        postRating = {
+          remoteSource.postRating(
+            mappers.show.toNetwork(show),
+            rating,
+            dateIsoStringFromMillis(ratedAt.toMillis()),
+          )
+        },
       )
     }
     val entity = mappers.userRatings.toDatabaseShow(show, rating, ratedAt)
@@ -192,10 +199,15 @@ class ShowsRatingsRepository @Inject constructor(
   ) {
     val ratedAt = nowUtc()
     if (withSync) {
-      remoteSource.postRating(
-        mappers.episode.toNetwork(episode),
-        rating,
-        dateIsoStringFromMillis(ratedAt.toMillis()),
+      ratingSender.send(
+        isWatchedLocally = { localSource.episodes.getAll(listOf(episode.ids.trakt.id)).any { it.isWatched } },
+        postRating = {
+          remoteSource.postRating(
+            mappers.episode.toNetwork(episode),
+            rating,
+            dateIsoStringFromMillis(ratedAt.toMillis()),
+          )
+        },
       )
     }
     val entity = mappers.userRatings.toDatabaseEpisode(episode, rating, ratedAt)
@@ -209,10 +221,15 @@ class ShowsRatingsRepository @Inject constructor(
   ) {
     val ratedAt = nowUtc()
     if (withSync) {
-      remoteSource.postRating(
-        mappers.season.toNetwork(season),
-        rating,
-        dateIsoStringFromMillis(ratedAt.toMillis()),
+      ratingSender.send(
+        isWatchedLocally = { localSource.episodes.getAllForSeason(season.ids.trakt.id).any { it.isWatched } },
+        postRating = {
+          remoteSource.postRating(
+            mappers.season.toNetwork(season),
+            rating,
+            dateIsoStringFromMillis(ratedAt.toMillis()),
+          )
+        },
       )
     }
     val entity = mappers.userRatings.toDatabaseSeason(season, rating, ratedAt)

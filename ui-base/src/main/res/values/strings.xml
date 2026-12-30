@@ -149,6 +149,8 @@
   <string name="errorGeneral">Oops… Something went wrong.\nPlease contact us if this keeps happening.</string>
   <string name="errorAuthorization">Authorization failed. Please contact us if this keeps happening.</string>
   <string name="errorTraktAuthorization">Trakt account authorization failed.\nPlease login and try again.</string>
+  <string name="errorRateNotWatched">Your rating was not saved.\nMark this as watched first, then rate it.</string>
+  <string name="errorRateWatchNotSynced">Your rating was not saved.\nSync your watch history with Trakt first, then rate it.</string>
   <string name="errorSeasonsNotLoaded">Please wait for seasons data to load.</string>
   <string name="errorEpisodeNotAired">This episode hasn\'t been aired yet.</string>
   <string name="errorCouldNotLoadDiscover">We could not load discover page at this moment.\nPlease contact us if this keeps happening.</string>
