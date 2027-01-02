@@ -64,12 +64,20 @@ class CollectionShowFiltersView : FrameLayout {
 
       followedShowsGenresChip.isSelected = item.genres.isNotEmpty()
       followedShowsGenresChip.text = when {
-        item.genres.isEmpty() -> context.getString(R.string.textGenres).filter { it.isLetter() }
-        item.genres.size == 1 -> context.getString(item.genres.first().displayName)
-        item.genres.size == 2 -> "${context.getString(item.genres[0].displayName)}, " +
-          context.getString(item.genres[1].displayName)
-        else -> "${context.getString(item.genres[0].displayName)}, " +
-          "${context.getString(item.genres[1].displayName)} + ${item.genres.size - 2}"
+        item.genres.isEmpty() -> {
+          context.getString(R.string.textGenres).filter { it.isLetter() }
+        }
+        item.genres.size == 1 -> {
+          context.getString(item.genres.first().displayName)
+        }
+        item.genres.size == 2 -> {
+          "${context.getString(item.genres[0].displayName)}, " +
+            context.getString(item.genres[1].displayName)
+        }
+        else -> {
+          "${context.getString(item.genres[0].displayName)}, " +
+            "${context.getString(item.genres[1].displayName)} + ${item.genres.size - 2}"
+        }
       }
 
       followedShowsUpcomingChip.isChecked = item.upcoming.isActive()

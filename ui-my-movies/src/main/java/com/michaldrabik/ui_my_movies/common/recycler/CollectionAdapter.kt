@@ -44,25 +44,31 @@ class CollectionAdapter(
     parent: ViewGroup,
     viewType: Int,
   ) = when (viewType) {
-    VIEW_TYPE_SHOW -> BaseViewHolder(
-      when (listViewMode) {
-        LIST_NORMAL -> CollectionMovieView(parent.context)
-      }.apply {
-        itemClickListener = this@CollectionAdapter.itemClickListener
-        itemLongClickListener = this@CollectionAdapter.itemLongClickListener
-        missingImageListener = this@CollectionAdapter.missingImageListener
-        missingTranslationListener = this@CollectionAdapter.missingTranslationListener
-      },
-    )
-    VIEW_TYPE_FILTERS -> BaseViewHolder(
-      CollectionMovieFiltersView(parent.context).apply {
-        onSortChipClicked = this@CollectionAdapter.sortChipClickListener
-        onFilterUpcomingClicked = this@CollectionAdapter.upcomingChipClickListener
-        onGenreChipClicked = this@CollectionAdapter.genreChipClickListener
-        isUpcomingChipVisible = upcomingChipVisible
-      },
-    )
-    else -> throw IllegalStateException()
+    VIEW_TYPE_SHOW -> {
+      BaseViewHolder(
+        when (listViewMode) {
+          LIST_NORMAL -> CollectionMovieView(parent.context)
+        }.apply {
+          itemClickListener = this@CollectionAdapter.itemClickListener
+          itemLongClickListener = this@CollectionAdapter.itemLongClickListener
+          missingImageListener = this@CollectionAdapter.missingImageListener
+          missingTranslationListener = this@CollectionAdapter.missingTranslationListener
+        },
+      )
+    }
+    VIEW_TYPE_FILTERS -> {
+      BaseViewHolder(
+        CollectionMovieFiltersView(parent.context).apply {
+          onSortChipClicked = this@CollectionAdapter.sortChipClickListener
+          onFilterUpcomingClicked = this@CollectionAdapter.upcomingChipClickListener
+          onGenreChipClicked = this@CollectionAdapter.genreChipClickListener
+          isUpcomingChipVisible = upcomingChipVisible
+        },
+      )
+    }
+    else -> {
+      throw IllegalStateException()
+    }
   }
 
   override fun onBindViewHolder(

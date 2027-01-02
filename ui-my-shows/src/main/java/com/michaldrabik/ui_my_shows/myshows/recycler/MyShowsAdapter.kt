@@ -55,19 +55,27 @@ class MyShowsAdapter(
     parent: ViewGroup,
     viewType: Int,
   ) = when (viewType) {
-    VIEW_TYPE_HEADER -> BaseViewHolder(MyShowHeaderView(parent.context))
-    VIEW_TYPE_RECENTS_SECTION -> BaseViewHolder(MyShowsRecentsView(parent.context))
-    VIEW_TYPE_SHOW_ITEM -> BaseViewHolder(
-      when (listViewMode) {
-        LIST_NORMAL -> MyShowAllView(parent.context)
-      }.apply {
-        itemClickListener = this@MyShowsAdapter.itemClickListener
-        itemLongClickListener = this@MyShowsAdapter.itemLongClickListener
-        missingImageListener = this@MyShowsAdapter.missingImageListener
-        missingTranslationListener = this@MyShowsAdapter.missingTranslationListener
-      },
-    )
-    else -> throw IllegalStateException()
+    VIEW_TYPE_HEADER -> {
+      BaseViewHolder(MyShowHeaderView(parent.context))
+    }
+    VIEW_TYPE_RECENTS_SECTION -> {
+      BaseViewHolder(MyShowsRecentsView(parent.context))
+    }
+    VIEW_TYPE_SHOW_ITEM -> {
+      BaseViewHolder(
+        when (listViewMode) {
+          LIST_NORMAL -> MyShowAllView(parent.context)
+        }.apply {
+          itemClickListener = this@MyShowsAdapter.itemClickListener
+          itemLongClickListener = this@MyShowsAdapter.itemLongClickListener
+          missingImageListener = this@MyShowsAdapter.missingImageListener
+          missingTranslationListener = this@MyShowsAdapter.missingTranslationListener
+        },
+      )
+    }
+    else -> {
+      throw IllegalStateException()
+    }
   }
 
   override fun onBindViewHolder(

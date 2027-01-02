@@ -46,26 +46,32 @@ class CollectionAdapter(
     parent: ViewGroup,
     viewType: Int,
   ) = when (viewType) {
-    VIEW_TYPE_SHOW -> BaseMovieAdapter.BaseViewHolder(
-      when (listViewMode) {
-        LIST_NORMAL -> CollectionShowView(parent.context)
-      }.apply {
-        itemClickListener = this@CollectionAdapter.itemClickListener
-        itemLongClickListener = this@CollectionAdapter.itemLongClickListener
-        missingImageListener = this@CollectionAdapter.missingImageListener
-        missingTranslationListener = this@CollectionAdapter.missingTranslationListener
-      },
-    )
-    VIEW_TYPE_FILTERS -> BaseMovieAdapter.BaseViewHolder(
-      CollectionShowFiltersView(parent.context).apply {
-        onSortChipClicked = this@CollectionAdapter.sortChipClickListener
-        onFilterUpcomingClicked = this@CollectionAdapter.upcomingChipClickListener
-        onNetworksChipClick = this@CollectionAdapter.networksChipClickListener
-        onGenresChipClick = this@CollectionAdapter.genresChipClickListener
-        isUpcomingChipVisible = upcomingChipVisible
-      },
-    )
-    else -> throw IllegalStateException()
+    VIEW_TYPE_SHOW -> {
+      BaseMovieAdapter.BaseViewHolder(
+        when (listViewMode) {
+          LIST_NORMAL -> CollectionShowView(parent.context)
+        }.apply {
+          itemClickListener = this@CollectionAdapter.itemClickListener
+          itemLongClickListener = this@CollectionAdapter.itemLongClickListener
+          missingImageListener = this@CollectionAdapter.missingImageListener
+          missingTranslationListener = this@CollectionAdapter.missingTranslationListener
+        },
+      )
+    }
+    VIEW_TYPE_FILTERS -> {
+      BaseMovieAdapter.BaseViewHolder(
+        CollectionShowFiltersView(parent.context).apply {
+          onSortChipClicked = this@CollectionAdapter.sortChipClickListener
+          onFilterUpcomingClicked = this@CollectionAdapter.upcomingChipClickListener
+          onNetworksChipClick = this@CollectionAdapter.networksChipClickListener
+          onGenresChipClick = this@CollectionAdapter.genresChipClickListener
+          isUpcomingChipVisible = upcomingChipVisible
+        },
+      )
+    }
+    else -> {
+      throw IllegalStateException()
+    }
   }
 
   override fun onBindViewHolder(

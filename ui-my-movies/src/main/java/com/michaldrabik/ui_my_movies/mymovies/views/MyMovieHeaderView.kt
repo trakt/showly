@@ -59,11 +59,19 @@ class MyMovieHeaderView : FrameLayout {
         myMoviesGenresChip.isSelected = genres.isNotEmpty()
         myMoviesGenresChip.onClick { genresClickListener.invoke() }
         myMoviesGenresChip.text = when {
-          genres.isEmpty() -> context.getString(R.string.textGenres).filter { it.isLetter() }
-          genres.size == 1 -> context.getString(genres.first().displayName)
-          genres.size == 2 -> "${context.getString(genres[0].displayName)}, ${context.getString(genres[1].displayName)}"
-          else -> "${context.getString(genres[0].displayName)}, " +
-            "${context.getString(genres[1].displayName)} + ${genres.size - 2}"
+          genres.isEmpty() -> {
+            context.getString(R.string.textGenres).filter { it.isLetter() }
+          }
+          genres.size == 1 -> {
+            context.getString(genres.first().displayName)
+          }
+          genres.size == 2 -> {
+            "${context.getString(genres[0].displayName)}, ${context.getString(genres[1].displayName)}"
+          }
+          else -> {
+            "${context.getString(genres[0].displayName)}, " +
+              "${context.getString(genres[1].displayName)} + ${genres.size - 2}"
+          }
         }
       }
     }

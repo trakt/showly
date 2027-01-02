@@ -48,19 +48,27 @@ class MyMoviesAdapter(
     parent: ViewGroup,
     viewType: Int,
   ) = when (viewType) {
-    VIEW_TYPE_HEADER -> BaseViewHolder(MyMovieHeaderView(parent.context))
-    VIEW_TYPE_RECENTS_SECTION -> BaseViewHolder(MyMoviesRecentsView(parent.context))
-    VIEW_TYPE_MOVIE_ITEM -> BaseAdapter.BaseViewHolder(
-      when (listViewMode) {
-        LIST_NORMAL -> MyMovieAllView(parent.context)
-      }.apply {
-        itemClickListener = this@MyMoviesAdapter.itemClickListener
-        itemLongClickListener = this@MyMoviesAdapter.itemLongClickListener
-        missingImageListener = this@MyMoviesAdapter.missingImageListener
-        missingTranslationListener = this@MyMoviesAdapter.missingTranslationListener
-      },
-    )
-    else -> throw IllegalStateException()
+    VIEW_TYPE_HEADER -> {
+      BaseViewHolder(MyMovieHeaderView(parent.context))
+    }
+    VIEW_TYPE_RECENTS_SECTION -> {
+      BaseViewHolder(MyMoviesRecentsView(parent.context))
+    }
+    VIEW_TYPE_MOVIE_ITEM -> {
+      BaseAdapter.BaseViewHolder(
+        when (listViewMode) {
+          LIST_NORMAL -> MyMovieAllView(parent.context)
+        }.apply {
+          itemClickListener = this@MyMoviesAdapter.itemClickListener
+          itemLongClickListener = this@MyMoviesAdapter.itemLongClickListener
+          missingImageListener = this@MyMoviesAdapter.missingImageListener
+          missingTranslationListener = this@MyMoviesAdapter.missingTranslationListener
+        },
+      )
+    }
+    else -> {
+      throw IllegalStateException()
+    }
   }
 
   override fun onBindViewHolder(
@@ -69,18 +77,24 @@ class MyMoviesAdapter(
   ) {
     val item = asyncDiffer.currentList[position]
     when (holder.itemViewType) {
-      VIEW_TYPE_HEADER -> (holder.itemView as MyMovieHeaderView).bind(
-        item.header!!,
-        onSortOrderClickListener,
-        onGenresClickListener,
-      )
-      VIEW_TYPE_RECENTS_SECTION -> (holder.itemView as MyMoviesRecentsView).bind(
-        item.recentsSection!!,
-        itemClickListener,
-        itemLongClickListener,
-      )
-      VIEW_TYPE_MOVIE_ITEM -> when (listViewMode) {
-        LIST_NORMAL -> (holder.itemView as MyMovieAllView).bind(item)
+      VIEW_TYPE_HEADER -> {
+        (holder.itemView as MyMovieHeaderView).bind(
+          item.header!!,
+          onSortOrderClickListener,
+          onGenresClickListener,
+        )
+      }
+      VIEW_TYPE_RECENTS_SECTION -> {
+        (holder.itemView as MyMoviesRecentsView).bind(
+          item.recentsSection!!,
+          itemClickListener,
+          itemLongClickListener,
+        )
+      }
+      VIEW_TYPE_MOVIE_ITEM -> {
+        when (listViewMode) {
+          LIST_NORMAL -> (holder.itemView as MyMovieAllView).bind(item)
+        }
       }
     }
   }

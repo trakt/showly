@@ -109,14 +109,22 @@ class SettingsTraktFragment :
         }
 
         settingsTraktAuthorizeSummary.text = when {
-          isSignedInTrakt -> when {
-            traktUsername.isNotEmpty() -> getString(
-              R.string.textSettingsTraktAuthorizeSummarySignOutUser,
-              traktUsername,
-            )
-            else -> getString(R.string.textSettingsTraktAuthorizeSummarySignOut)
+          isSignedInTrakt -> {
+            when {
+              traktUsername.isNotEmpty() -> {
+                getString(
+                  R.string.textSettingsTraktAuthorizeSummarySignOutUser,
+                  traktUsername,
+                )
+              }
+              else -> {
+                getString(R.string.textSettingsTraktAuthorizeSummarySignOut)
+              }
+            }
           }
-          else -> getString(R.string.textSettingsTraktAuthorizeSummarySignIn)
+          else -> {
+            getString(R.string.textSettingsTraktAuthorizeSummarySignIn)
+          }
         }
       }
     }
