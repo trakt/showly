@@ -16,19 +16,11 @@
   <string name="textSettingsTraktQuickSyncSummary">Upload data øjeblikkeligt til Trakt.tv efter du tilføjer det i appen.</string>
   <string name="textSettingsTraktQuickRemoveTitle">Trakt.tv Data Fjernelse</string>
   <string name="textSettingsTraktQuickRemoveSummary">Tilbyd at fjerne data fra din Trakt.tv konto efter du fjerner det i appen.</string>
-  <string name="textSettingsTraktQuickRateTitle">Trakt.tv Hurtig Bedøm</string>
-  <string name="textSettingsTraktQuickRateSummary">Bedøm afsnit og film når du markerer dem som set i \'Fremskridt\' skærmen.</string>
   <string name="textSettingsGeneral">General &amp; UX</string>
   <string name="textSettingsRecentShowsTitle">Senest Tilføjet Antal</string>
   <string name="textSettingsRecentShowsSummary">Antallet af senest tilføjede elementer der vises i \'Samling\'.</string>
   <string name="textSettingsUpcomingSectionTitle">Kommende Sektion</string>
   <string name="textSettingsUpcomingSectionSummary">Aktiver/deaktiver \'Kommende\' sektion i \'Fremskridt-fanen.</string>
-  <string name="textSettingsThemeTitle">Tema</string>
-  <string name="textSettingsThemeSummary">Vælg hovedtema.</string>
-  <string name="textSettingsThemeWidgetsTitle">Tema</string>
-  <string name="textSettingsThemeWidgetsSummary">Vælg widget tema.</string>
-  <string name="textSettingsWidgetsTransparencyTitle">Baggrund</string>
-  <string name="textSettingsWidgetsTransparencySummary">Indstil niveauet af widget baggrund gennemsigtighed.</string>
   <string name="textSettingsMyShowsCountryTitle">Område</string>
   <string name="textSettingsMyShowsCountrySummary">Vælg område, der skal bruges med streamingtjenester data.</string>
   <string name="textSettingsMyShowsLanguageTitle">Sprog</string>
@@ -115,8 +107,4 @@
   <string name="textNextEpisodeOldest">Ældste usete afsnit</string>
   <string name="textDateSelectionAsk">Spørg altid</string>
   <string name="textDateSelectionNow">Altid \"Nu\"</string>
-  <string name="textThemeDark">Mørk</string>
-  <string name="textThemeLight">Lys</string>
-  <string name="textThemeSystem">System</string>
-  <string name="textTransparency100">Uigennemsigtig</string>
 </resources>

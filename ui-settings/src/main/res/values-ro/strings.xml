@@ -17,19 +17,11 @@
     <string name="textSettingsTraktQuickSyncSummary">Încarcă instantaneu datele pe Trakt.tv după ce le adaugi în aplicație.</string>
     <string name="textSettingsTraktQuickRemoveTitle">Eliminarea datelor Trakt.tv</string>
     <string name="textSettingsTraktQuickRemoveSummary">Oferă ștergerea datelor din contul Trakt.tv după ce le ștergi din aplicație.</string>
-    <string name="textSettingsTraktQuickRateTitle">Trakt.tv Evaluare rapidă</string>
-    <string name="textSettingsTraktQuickRateSummary">Evaluează episoadele și filmele ori de câte ori le marchezi ca vizionate în ecranul „Progres”.</string>
     <string name="textSettingsGeneral">General &amp; UX</string>
     <string name="textSettingsRecentShowsTitle">Suma adăugată recent</string>
     <string name="textSettingsRecentShowsSummary">Numărul de articole recente care vor fi afișate în „Colecție”.</string>
     <string name="textSettingsUpcomingSectionTitle">Secțiunea urmează</string>
     <string name="textSettingsUpcomingSectionSummary">Activează/dezactivează secțiunea „Urmează” din fila „Progres”.</string>
-    <string name="textSettingsThemeTitle">Teme</string>
-    <string name="textSettingsThemeSummary">Selectează tema principală.</string>
-    <string name="textSettingsThemeWidgetsTitle">Teme</string>
-    <string name="textSettingsThemeWidgetsSummary">Selectați tema widgeturilor.</string>
-    <string name="textSettingsWidgetsTransparencyTitle">Fundal</string>
-    <string name="textSettingsWidgetsTransparencySummary">Setează nivelul de transparență al fundalului widgeturilor.</string>
     <string name="textSettingsMyShowsCountryTitle">Regiune</string>
     <string name="textSettingsMyShowsCountrySummary">Selectează regiunea pe care dorești să o utilizezi cu datele serviciilor de streaming.</string>
     <string name="textSettingsMyShowsLanguageTitle">Limba</string>
@@ -121,8 +113,4 @@
     <string name="textNextEpisodeOldest">Cel mai vechi episod nevizionat</string>
     <string name="textDateSelectionAsk">Întreabă întotdeauna</string>
     <string name="textDateSelectionNow">Întotdeauna „Acum”</string>
-    <string name="textThemeDark">Întunecat</string>
-    <string name="textThemeLight">Luminos</string>
-    <string name="textThemeSystem">Sistem</string>
-    <string name="textTransparency100">Opac</string>
 </resources>

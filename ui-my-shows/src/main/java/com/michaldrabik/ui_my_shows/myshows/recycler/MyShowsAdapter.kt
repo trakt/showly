@@ -19,7 +19,6 @@ class MyShowsAdapter(
   private val itemClickListener: (ListItem) -> Unit,
   private val itemLongClickListener: (ListItem) -> Unit,
   private val onSortOrderClickListener: (MyShowsSection, SortOrder, SortType) -> Unit,
-  private val onListViewModeClickListener: () -> Unit,
   private val onNetworksClickListener: () -> Unit,
   private val onGenresClickListener: () -> Unit,
   private val onTypeClickListener: () -> Unit,
@@ -80,12 +79,10 @@ class MyShowsAdapter(
       VIEW_TYPE_HEADER -> {
         (holder.itemView as MyShowHeaderView).bind(
           item = item.header!!,
-          viewMode = listViewMode,
           typeClickListener = onTypeClickListener,
           sortClickListener = onSortOrderClickListener,
           networksClickListener = onNetworksClickListener,
           genresClickListener = onGenresClickListener,
-          listModeClickListener = onListViewModeClickListener,
         )
       }
       VIEW_TYPE_RECENTS_SECTION -> {

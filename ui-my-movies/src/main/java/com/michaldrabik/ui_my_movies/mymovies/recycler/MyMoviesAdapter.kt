@@ -21,7 +21,6 @@ class MyMoviesAdapter(
   private val missingTranslationListener: (MyMoviesItem) -> Unit,
   private val onSortOrderClickListener: (SortOrder, SortType) -> Unit,
   private val onGenresClickListener: () -> Unit,
-  private val onListViewModeClickListener: () -> Unit,
   listChangeListener: (() -> Unit),
 ) : BaseMovieAdapter<MyMoviesItem>(
     listChangeListener = listChangeListener,
@@ -72,10 +71,8 @@ class MyMoviesAdapter(
     when (holder.itemViewType) {
       VIEW_TYPE_HEADER -> (holder.itemView as MyMovieHeaderView).bind(
         item.header!!,
-        listViewMode,
         onSortOrderClickListener,
         onGenresClickListener,
-        onListViewModeClickListener,
       )
       VIEW_TYPE_RECENTS_SECTION -> (holder.itemView as MyMoviesRecentsView).bind(
         item.recentsSection!!,

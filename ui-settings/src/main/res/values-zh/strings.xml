@@ -16,19 +16,11 @@
   <string name="textSettingsTraktQuickSyncSummary">在此应用中添加数据后，立即上传同步到 Trakt.tv。</string>
   <string name="textSettingsTraktQuickRemoveTitle">Trakt.tv 数据移除</string>
   <string name="textSettingsTraktQuickRemoveSummary">提供在您移除应用的数据后，同步移除 Trakt.tv 账号中相应数据的功能。</string>
-  <string name="textSettingsTraktQuickRateTitle">Trakt.tv 快速评分</string>
-  <string name="textSettingsTraktQuickRateSummary">每当您在「进度」页面上标记剧集和电影为已看时，对它们进行评分。</string>
   <string name="textSettingsGeneral">常规 &amp; 用户体验</string>
   <string name="textSettingsRecentShowsTitle">最近添加的数量</string>
   <string name="textSettingsRecentShowsSummary">「合集」中最近添加项目的展示数量。</string>
   <string name="textSettingsUpcomingSectionTitle">即将开播模块</string>
   <string name="textSettingsUpcomingSectionSummary">在「进度」选项卡中启用/禁用「即将开播」模块。</string>
-  <string name="textSettingsThemeTitle">主题</string>
-  <string name="textSettingsThemeSummary">选择首要主题。</string>
-  <string name="textSettingsThemeWidgetsTitle">主题</string>
-  <string name="textSettingsThemeWidgetsSummary">选择桌面小部件主题。</string>
-  <string name="textSettingsWidgetsTransparencyTitle">背景</string>
-  <string name="textSettingsWidgetsTransparencySummary">设置桌面小部件背景透明度。</string>
   <string name="textSettingsMyShowsCountryTitle">地区</string>
   <string name="textSettingsMyShowsCountrySummary">选择用于流媒体服务数据的地区。</string>
   <string name="textSettingsMyShowsLanguageTitle">语言</string>
@@ -111,8 +103,4 @@
   <string name="textNextEpisodeOldest">最早未观看的单集</string>
   <string name="textDateSelectionAsk">总是询问</string>
   <string name="textDateSelectionNow">总是“现在”</string>
-  <string name="textThemeDark">暗色</string>
-  <string name="textThemeLight">亮色</string>
-  <string name="textThemeSystem">跟随系统</string>
-  <string name="textTransparency100">不透明</string>
 </resources>

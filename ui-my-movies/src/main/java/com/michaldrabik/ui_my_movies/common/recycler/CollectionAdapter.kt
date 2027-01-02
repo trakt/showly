@@ -20,7 +20,6 @@ class CollectionAdapter(
   private val sortChipClickListener: (SortOrder, SortType) -> Unit,
   private val upcomingChipClickListener: () -> Unit,
   private val genreChipClickListener: () -> Unit,
-  private val listViewChipClickListener: () -> Unit,
   private val missingImageListener: (CollectionListItem, Boolean) -> Unit,
   private val missingTranslationListener: (CollectionListItem) -> Unit,
   private val upcomingChipVisible: Boolean = true,
@@ -60,7 +59,6 @@ class CollectionAdapter(
         onSortChipClicked = this@CollectionAdapter.sortChipClickListener
         onFilterUpcomingClicked = this@CollectionAdapter.upcomingChipClickListener
         onGenreChipClicked = this@CollectionAdapter.genreChipClickListener
-        onListViewModeClicked = this@CollectionAdapter.listViewChipClickListener
         isUpcomingChipVisible = upcomingChipVisible
       },
     )
@@ -73,7 +71,7 @@ class CollectionAdapter(
   ) {
     when (val item = asyncDiffer.currentList[position]) {
       is FiltersItem -> {
-        (holder.itemView as CollectionMovieFiltersView).bind(item, listViewMode)
+        (holder.itemView as CollectionMovieFiltersView).bind(item)
       }
       is MovieItem -> {
         when (listViewMode) {

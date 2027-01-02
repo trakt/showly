@@ -16,19 +16,11 @@
   <string name="textSettingsTraktQuickSyncSummary">Lade deine Daten sofort auf Trakt.tv hoch, nachdem du sie in der App hinzugefügt hast.</string>
   <string name="textSettingsTraktQuickRemoveTitle">Trakt.tv Daten entfernen</string>
   <string name="textSettingsTraktQuickRemoveSummary">Option um deine Daten von Trakt.tv zu entfernen, nachdem du diese innerhalb der App gelöscht hast.</string>
-  <string name="textSettingsTraktQuickRateTitle">Trakt.tv Schnellrate</string>
-  <string name="textSettingsTraktQuickRateSummary">Bewerte Episoden und Filme, wenn du sie auf dem Bildschirm \"Fortschritt\" als gesehen markierst.</string>
   <string name="textSettingsGeneral">Allgemein &amp; UX</string>
   <string name="textSettingsRecentShowsTitle">Anzahl kürzlich Hinzugefügtes</string>
   <string name="textSettingsRecentShowsSummary">Anzahl an Einträgen, die unter \'Sammlung\' zu sehen sind.</string>
   <string name="textSettingsUpcomingSectionTitle">\'Demnächst\' Abschnitt</string>
   <string name="textSettingsUpcomingSectionSummary">Aktiviere/deaktiviere den Abschnitt \'Demnächst\' in \'Fortschritte\'.</string>
-  <string name="textSettingsThemeTitle">Thema</string>
-  <string name="textSettingsThemeSummary">Thema auswählen.</string>
-  <string name="textSettingsThemeWidgetsTitle">Thema</string>
-  <string name="textSettingsThemeWidgetsSummary">Widget-Thema auswählen.</string>
-  <string name="textSettingsWidgetsTransparencyTitle">Hintergrund</string>
-  <string name="textSettingsWidgetsTransparencySummary">Hintergrundtransparenz der Widgets.</string>
   <string name="textSettingsMyShowsCountryTitle">Region</string>
   <string name="textSettingsMyShowsCountrySummary">Wähle deine Region aus, die für Streaming Service Informationen verwendet werden soll.</string>
   <string name="textSettingsMyShowsLanguageTitle">Sprache</string>
@@ -111,8 +103,4 @@
   <string name="textNextEpisodeOldest">Älteste ungesehene Folge</string>
   <string name="textDateSelectionAsk">Immer fragen</string>
   <string name="textDateSelectionNow">Immer \"Jetzt\"</string>
-  <string name="textThemeDark">Dunkel</string>
-  <string name="textThemeLight">Hell</string>
-  <string name="textThemeSystem">System</string>
-  <string name="textTransparency100">Undurchsichtig</string>
 </resources>

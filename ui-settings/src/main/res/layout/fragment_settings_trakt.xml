@@ -200,7 +200,7 @@
   <androidx.constraintlayout.widget.ConstraintLayout
     android:id="@+id/settingsTraktQuickRemove"
     style="@style/Settings.ItemLayout"
-    app:layout_constraintBottom_toTopOf="@id/settingsTraktQuickRate"
+    app:layout_constraintBottom_toBottomOf="parent"
     app:layout_constraintEnd_toEndOf="parent"
     app:layout_constraintStart_toStartOf="parent"
     app:layout_constraintTop_toBottomOf="@id/settingsTraktQuickSync"
@@ -243,57 +243,5 @@
       />
 
   </androidx.constraintlayout.widget.ConstraintLayout>
-
-  <androidx.constraintlayout.widget.ConstraintLayout
-    android:id="@+id/settingsTraktQuickRate"
-    style="@style/Settings.ItemLayoutNoRipple"
-    android:tag="@string/tagQuickRating"
-    app:layout_constraintBottom_toBottomOf="parent"
-    app:layout_constraintEnd_toEndOf="parent"
-    app:layout_constraintStart_toStartOf="parent"
-    app:layout_constraintTop_toBottomOf="@id/settingsTraktQuickRemove"
-    >
-
-    <TextView
-      android:id="@+id/settingsTraktQuickRateTitle"
-      style="@style/Settings.Title"
-      android:drawablePadding="@dimen/spaceSmall"
-      android:text="@string/textSettingsTraktQuickRateTitle"
-      app:drawableStartCompat="@drawable/ic_crown_small"
-      app:drawableTint="?android:attr/textColorPrimary"
-      app:layout_constraintBottom_toTopOf="@id/settingsTraktQuickRateDescription"
-      app:layout_constraintStart_toStartOf="parent"
-      app:layout_constraintTop_toTopOf="parent"
-      app:layout_constraintVertical_chainStyle="packed"
-      />
-
-    <TextView
-      android:id="@+id/settingsTraktQuickRateDescription"
-      style="@style/Settings.Summary"
-      android:layout_marginEnd="@dimen/spaceSmall"
-      android:background="@null"
-      android:text="@string/textSettingsTraktQuickRateSummary"
-      app:layout_constrainedWidth="true"
-      app:layout_constraintBottom_toBottomOf="parent"
-      app:layout_constraintEnd_toStartOf="@id/settingsTraktQuickRateSwitch"
-      app:layout_constraintHorizontal_bias="0"
-      app:layout_constraintStart_toStartOf="parent"
-      app:layout_constraintTop_toBottomOf="@id/settingsTraktQuickRateTitle"
-      tools:text="@tools:sample/lorem/random"
-      />
-
-    <com.google.android.material.switchmaterial.SwitchMaterial
-      android:id="@+id/settingsTraktQuickRateSwitch"
-      android:layout_width="wrap_content"
-      android:layout_height="0dp"
-      android:checked="false"
-      android:clickable="false"
-      app:layout_constraintBottom_toBottomOf="@id/settingsTraktQuickRate"
-      app:layout_constraintEnd_toEndOf="parent"
-      app:layout_constraintTop_toTopOf="@id/settingsTraktQuickRate"
-      />
-
-  </androidx.constraintlayout.widget.ConstraintLayout>
-
 
 </androidx.constraintlayout.widget.ConstraintLayout>

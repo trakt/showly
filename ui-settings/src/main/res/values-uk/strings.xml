@@ -16,19 +16,11 @@
   <string name="textSettingsTraktQuickSyncSummary">Миттєво вивантажуйте дані на Trakt.tv після додавання їх в додатку.</string>
   <string name="textSettingsTraktQuickRemoveTitle">Видалення даних з Trakt.tv</string>
   <string name="textSettingsTraktQuickRemoveSummary">Пропонувати видалити дані з вашого облікового запису Trakt.tv після видалення їх у додатку.</string>
-  <string name="textSettingsTraktQuickRateTitle">Швидка оцінка Trakt.tv</string>
-  <string name="textSettingsTraktQuickRateSummary">Оцінюйте серії та фільми, коли ви позначаєте їх як переглянуті на екрані \"Прогрес\".</string>
   <string name="textSettingsGeneral">Загальні &amp; UX</string>
   <string name="textSettingsRecentShowsTitle">Кількість нещодавно доданих</string>
   <string name="textSettingsRecentShowsSummary">Кількість нещодавно доданих елементів для показу в розділі \'Колекція\'.</string>
   <string name="textSettingsUpcomingSectionTitle">Розділ Незабаром</string>
   <string name="textSettingsUpcomingSectionSummary">Увімкнути/вимкнути розділ \'Незабаром\' у вкладці \'Прогрес\'.</string>
-  <string name="textSettingsThemeTitle">Тема</string>
-  <string name="textSettingsThemeSummary">Оберіть основну тему.</string>
-  <string name="textSettingsThemeWidgetsTitle">Тема</string>
-  <string name="textSettingsThemeWidgetsSummary">Оберіть тему віджетів.</string>
-  <string name="textSettingsWidgetsTransparencyTitle">Фон</string>
-  <string name="textSettingsWidgetsTransparencySummary">Встановити рівень прозорості фону віджетів.</string>
   <string name="textSettingsMyShowsCountryTitle">Регіон</string>
   <string name="textSettingsMyShowsCountrySummary">Виберіть регіон для використання з даними стрімінгових сервісів.</string>
   <string name="textSettingsMyShowsLanguageTitle">Мова</string>
@@ -111,8 +103,4 @@
   <string name="textNextEpisodeOldest">Найстаріша непереглянута серія</string>
   <string name="textDateSelectionAsk">Завжди питати</string>
   <string name="textDateSelectionNow">Завжди \"Щойно\"</string>
-  <string name="textThemeDark">Темна</string>
-  <string name="textThemeLight">Світла</string>
-  <string name="textThemeSystem">Системна</string>
-  <string name="textTransparency100">Непрозорий</string>
 </resources>

@@ -119,7 +119,6 @@
   <string name="textWatchlist">Watchlist</string>
   <string name="textWatchlistIncoming">Demnächst</string>
   <string name="textNewAlwaysAtTop">Neue Folgen immer zuerst</string>
-  <string name="textPremiumAd">Werde Unterstützer und erhalte Zugang zu Bonusfunktionen! Klicke hier, um mehr zu sehen.</string>
   <string name="menuPin">Oben anpinnen</string>
   <string name="menuUnpin">Pin von Oben lösen</string>
   <string name="menuAddOnHold" comment="This is a button for Progress subsection. It will contain pending shows marked by user.">Pin auf \'Angehalten\'</string>

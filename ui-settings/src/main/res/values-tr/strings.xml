@@ -16,19 +16,11 @@
   <string name="textSettingsTraktQuickSyncSummary">Verileri, uygulamaya ekledikten sonra anında Trakt.tv hizmetine yükleyin.</string>
   <string name="textSettingsTraktQuickRemoveTitle">Trakt.tv Verisini Sil</string>
   <string name="textSettingsTraktQuickRemoveSummary">Verilerin ygulamadan silinince Trakt.tv hesabınızdan da silinmesini önerir.</string>
-  <string name="textSettingsTraktQuickRateTitle">Trakt.tv Hızlı Oy Verme</string>
-  <string name="textSettingsTraktQuickRateSummary">Bölümleri ve filmleri \"İlerleme\" ekranında izlendi olarak işaretlediğinizde oy verin.</string>
   <string name="textSettingsGeneral">Genel ve Deneyim</string>
   <string name="textSettingsRecentShowsTitle">Son Eklenenler Miktarı</string>
   <string name="textSettingsRecentShowsSummary">\'Koleksiyon\'da görüntülenecek en son ögeler sayısı.</string>
   <string name="textSettingsUpcomingSectionTitle">Yaklaşan Bölümü</string>
   <string name="textSettingsUpcomingSectionSummary">\'İlerleme\' sekmesinde \'Yaklaşan\' bölümünü etkinleştir/devre dışı bırak.</string>
-  <string name="textSettingsThemeTitle">Tema</string>
-  <string name="textSettingsThemeSummary">Ana temayı seçin.</string>
-  <string name="textSettingsThemeWidgetsTitle">Tema</string>
-  <string name="textSettingsThemeWidgetsSummary">Widget\'ların temasını seçin.</string>
-  <string name="textSettingsWidgetsTransparencyTitle">Arka Plan</string>
-  <string name="textSettingsWidgetsTransparencySummary">Widget\'ların arka plan şeffaflık düzeyini ayarlayın.</string>
   <string name="textSettingsMyShowsCountryTitle">Bölge</string>
   <string name="textSettingsMyShowsCountrySummary">Akış hizmetleri verileriyle kullanılacak bölgeyi seçin.</string>
   <string name="textSettingsMyShowsLanguageTitle">Dil</string>
@@ -111,8 +103,4 @@
   <string name="textNextEpisodeOldest">İzlenmeyen en eski bölüm</string>
   <string name="textDateSelectionAsk">Her zaman sor</string>
   <string name="textDateSelectionNow">Her zaman \"Şimdi\"</string>
-  <string name="textThemeDark">Karanlık</string>
-  <string name="textThemeLight">Aydınlık</string>
-  <string name="textThemeSystem">Sistem</string>
-  <string name="textTransparency100">Mat</string>
 </resources>

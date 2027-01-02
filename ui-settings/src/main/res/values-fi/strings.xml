@@ -16,19 +16,11 @@
   <string name="textSettingsTraktQuickSyncSummary">Lähetä tiedot Trakt.tv-kokoelmaasi heti kun lisäät ne sovellukseen.</string>
   <string name="textSettingsTraktQuickRemoveTitle">Poista tiedot Trakt.tv-tililtä</string>
   <string name="textSettingsTraktQuickRemoveSummary">Tarjoa tietojen poistoa Trakt.tv-tililtäsi, kun olet poistanut ne sovelluksesta.</string>
-  <string name="textSettingsTraktQuickRateTitle">Trakt.tv-pika-arviointi</string>
-  <string name="textSettingsTraktQuickRateSummary">Arvioi jaksot ja elokuvat aina kun merkitset ne katsotuiksi Katselutila-osiossa.</string>
   <string name="textSettingsGeneral">Yleiset ja käyttölittymä</string>
   <string name="textSettingsRecentShowsTitle">Hiljattain lisättyjen määrä</string>
   <string name="textSettingsRecentShowsSummary">Kokoelmassa näytettävien, hiljattain lisättyjen kohteiden määrä.</string>
   <string name="textSettingsUpcomingSectionTitle">Tulossa-osio</string>
   <string name="textSettingsUpcomingSectionSummary">Ota Katselutilan Tulossa-osio käyttöön/poista se käytöstä.</string>
-  <string name="textSettingsThemeTitle">Teema</string>
-  <string name="textSettingsThemeSummary">Valitse pääteema.</string>
-  <string name="textSettingsThemeWidgetsTitle">Teema</string>
-  <string name="textSettingsThemeWidgetsSummary">Valitse widgettien teema.</string>
-  <string name="textSettingsWidgetsTransparencyTitle">Tausta</string>
-  <string name="textSettingsWidgetsTransparencySummary">Aseta widgettien taustan läpinäkyvyys.</string>
   <string name="textSettingsMyShowsCountryTitle">Sijainti</string>
   <string name="textSettingsMyShowsCountrySummary">Valitse suoratoistopalveluiden tiedoille käytettävä sijainti.</string>
   <string name="textSettingsMyShowsLanguageTitle">Kieli</string>
@@ -111,8 +103,4 @@
   <string name="textNextEpisodeOldest">Vanhin katsomaton jakso</string>
   <string name="textDateSelectionAsk">Kysy aina</string>
   <string name="textDateSelectionNow">Valitse \"Nyt\"</string>
-  <string name="textThemeDark">Tumma</string>
-  <string name="textThemeLight">Vaalea</string>
-  <string name="textThemeSystem">Järjestelmä</string>
-  <string name="textTransparency100">Läpinäkymätön</string>
 </resources>

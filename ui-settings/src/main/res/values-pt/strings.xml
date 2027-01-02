@@ -17,19 +17,11 @@
   <string name="textSettingsTraktQuickSyncSummary">Envie instantaneamente dados para Trakt.tv depois de adicioná-los no aplicativo.</string>
   <string name="textSettingsTraktQuickRemoveTitle">Remoção de Dados Trakt.tv</string>
   <string name="textSettingsTraktQuickRemoveSummary">Ofereça-se para remover dados da sua conta Trakt.tv após removê-los do aplicativo.</string>
-  <string name="textSettingsTraktQuickRateTitle">Avaliação rápida do Trakt.tv</string>
-  <string name="textSettingsTraktQuickRateSummary">Avalie episódios e filmes sempre que você marcá-los como assistidos na tela \'Progresso\'.</string>
   <string name="textSettingsGeneral">Geral &amp; UX</string>
   <string name="textSettingsRecentShowsTitle">Quantidade adicionada recentemente</string>
   <string name="textSettingsRecentShowsSummary">Número de itens recentes a serem exibidos em \'Coleção\'.</string>
   <string name="textSettingsUpcomingSectionTitle">Próximos</string>
   <string name="textSettingsUpcomingSectionSummary">Ativar/desativar a seção \'Em breve\' na aba \'Progresso\'.</string>
-  <string name="textSettingsThemeTitle">Tema</string>
-  <string name="textSettingsThemeSummary">Selecione o tema principal.</string>
-  <string name="textSettingsThemeWidgetsTitle">Tema</string>
-  <string name="textSettingsThemeWidgetsSummary">Selecione o tema dos widgets.</string>
-  <string name="textSettingsWidgetsTransparencyTitle">Plano de fundo</string>
-  <string name="textSettingsWidgetsTransparencySummary">Nível de transparência de fundo dos Widgets.</string>
   <string name="textSettingsMyShowsCountryTitle">Região</string>
   <string name="textSettingsMyShowsCountrySummary">Selecione uma região para usar com os dados de serviços de streaming.</string>
   <string name="textSettingsMyShowsLanguageTitle">Idioma</string>
@@ -112,8 +104,4 @@
   <string name="textNextEpisodeOldest">Episódio mais antigo não assistido</string>
   <string name="textDateSelectionAsk">Sempre perguntar</string>
   <string name="textDateSelectionNow">Sempre \"Agora\"</string>
-  <string name="textThemeDark">Escuro</string>
-  <string name="textThemeLight">Claro</string>
-  <string name="textThemeSystem">Sistema</string>
-  <string name="textTransparency100">Opaco</string>
 </resources>

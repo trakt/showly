@@ -16,19 +16,11 @@
   <string name="textSettingsTraktQuickSyncSummary">Carica istantaneamente i dati su Trakt.tv dopo averli aggiunti all\'app.</string>
   <string name="textSettingsTraktQuickRemoveTitle">Rimozione dati Trakt.tv</string>
   <string name="textSettingsTraktQuickRemoveSummary">Rimuovere i dati dal tuo account Trakt.tv dopo averli rimossi dall\'app.</string>
-  <string name="textSettingsTraktQuickRateTitle">Valutazione rapida Trakt.tv</string>
-  <string name="textSettingsTraktQuickRateSummary">Valuta episodi e film quando li contrassegni come visti nella sezione \'Progressi\'.</string>
   <string name="textSettingsGeneral">Generale &amp; UX</string>
   <string name="textSettingsRecentShowsTitle">Aggiunti di recente</string>
   <string name="textSettingsRecentShowsSummary">Numero di elementi recenti da mostrare in \'Raccolta\'.</string>
   <string name="textSettingsUpcomingSectionTitle">Sezione \"In arrivo\"</string>
   <string name="textSettingsUpcomingSectionSummary">Attiva/disattiva la sezione \"In arrivo\" nella scheda \"Progressi\".</string>
-  <string name="textSettingsThemeTitle">Tema</string>
-  <string name="textSettingsThemeSummary">Selezione il tema principale.</string>
-  <string name="textSettingsThemeWidgetsTitle">Tema</string>
-  <string name="textSettingsThemeWidgetsSummary">Seleziona il tema per i widget.</string>
-  <string name="textSettingsWidgetsTransparencyTitle">Sfondo</string>
-  <string name="textSettingsWidgetsTransparencySummary">Imposta il livello di trasparenza dello sfondo dei widget.</string>
   <string name="textSettingsMyShowsCountryTitle">Regione</string>
   <string name="textSettingsMyShowsCountrySummary">Selezionare la regione da utilizzare con i dati dei servizi di streaming.</string>
   <string name="textSettingsMyShowsLanguageTitle">Lingua</string>
@@ -111,8 +103,4 @@
   <string name="textNextEpisodeOldest">Episodio non visto più vecchio</string>
   <string name="textDateSelectionAsk">Chiedi sempre</string>
   <string name="textDateSelectionNow">Adesso</string>
-  <string name="textThemeDark">Scuro</string>
-  <string name="textThemeLight">Chiaro</string>
-  <string name="textThemeSystem">Sistema</string>
-  <string name="textTransparency100">Opaco</string>
 </resources>

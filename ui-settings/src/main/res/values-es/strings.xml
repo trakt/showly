@@ -16,19 +16,11 @@
   <string name="textSettingsTraktQuickSyncSummary">Sube datos instantáneamente a Trakt.tv después de añadirlos en la aplicación.</string>
   <string name="textSettingsTraktQuickRemoveTitle">Eliminar Datos de Trakt.tv</string>
   <string name="textSettingsTraktQuickRemoveSummary">Opción para eliminar datos de tu cuenta Trakt.tv después de eliminarlos en la aplicación.</string>
-  <string name="textSettingsTraktQuickRateTitle">Valoración Rápida de Trakt.tv</string>
-  <string name="textSettingsTraktQuickRateSummary">Califica episodios y películas cada vez que los marques como vistos en la pantalla de \'Progreso\'.</string>
   <string name="textSettingsGeneral">General &amp; UX</string>
   <string name="textSettingsRecentShowsTitle">Cantidad Añadidos Recientemente </string>
   <string name="textSettingsRecentShowsSummary">Número de elementos recientes que se mostrarán en \'Colección\'.</string>
   <string name="textSettingsUpcomingSectionTitle">Sección Próximamente</string>
   <string name="textSettingsUpcomingSectionSummary">Habilitar/deshabilitar la sección \'Próximamente\' en la pestaña \'Progreso\'.</string>
-  <string name="textSettingsThemeTitle">Tema</string>
-  <string name="textSettingsThemeSummary">Seleccionar tema principal.</string>
-  <string name="textSettingsThemeWidgetsTitle">Tema</string>
-  <string name="textSettingsThemeWidgetsSummary">Seleccionar tema de widgets.</string>
-  <string name="textSettingsWidgetsTransparencyTitle">Fondo</string>
-  <string name="textSettingsWidgetsTransparencySummary">Establecer nivel de transparencia del fondo de los widgets.</string>
   <string name="textSettingsMyShowsCountryTitle">Región</string>
   <string name="textSettingsMyShowsCountrySummary">Selecciona la región para usar con los datos de servicios de streaming.</string>
   <string name="textSettingsMyShowsLanguageTitle">Idioma</string>
@@ -111,8 +103,4 @@
   <string name="textNextEpisodeOldest">Episodio más antiguo no visto</string>
   <string name="textDateSelectionAsk">Preguntar siempre</string>
   <string name="textDateSelectionNow">Siempre \"Ahora\"</string>
-  <string name="textThemeDark">Oscuro</string>
-  <string name="textThemeLight">Claro</string>
-  <string name="textThemeSystem">Sistema</string>
-  <string name="textTransparency100">Opaco</string>
 </resources>

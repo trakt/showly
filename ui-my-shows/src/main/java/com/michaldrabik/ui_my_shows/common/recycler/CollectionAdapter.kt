@@ -20,7 +20,6 @@ class CollectionAdapter(
   private val itemLongClickListener: (CollectionListItem) -> Unit,
   private val sortChipClickListener: (SortOrder, SortType) -> Unit,
   private val upcomingChipClickListener: () -> Unit,
-  private val listViewChipClickListener: () -> Unit,
   private val networksChipClickListener: () -> Unit,
   private val genresChipClickListener: () -> Unit,
   private val missingImageListener: (CollectionListItem, Boolean) -> Unit,
@@ -61,7 +60,6 @@ class CollectionAdapter(
       CollectionShowFiltersView(parent.context).apply {
         onSortChipClicked = this@CollectionAdapter.sortChipClickListener
         onFilterUpcomingClicked = this@CollectionAdapter.upcomingChipClickListener
-        onListViewModeClicked = this@CollectionAdapter.listViewChipClickListener
         onNetworksChipClick = this@CollectionAdapter.networksChipClickListener
         onGenresChipClick = this@CollectionAdapter.genresChipClickListener
         isUpcomingChipVisible = upcomingChipVisible
@@ -76,7 +74,7 @@ class CollectionAdapter(
   ) {
     when (val item = asyncDiffer.currentList[position]) {
       is FiltersItem -> {
-        (holder.itemView as CollectionShowFiltersView).bind(item, listViewMode)
+        (holder.itemView as CollectionShowFiltersView).bind(item)
       }
       is ShowItem -> {
         when (listViewMode) {
