@@ -44,18 +44,22 @@ class EpisodeImagesProvider @Inject constructor(
           remoteImage = remoteSource.tmdb.fetchEpisodeImage(showId.id, episode.season, episode.numberAbs)
         }
         image = when (remoteImage) {
-          null -> Image.createUnavailable(FANART)
-          else -> Image(
-            id = -1,
-            idTvdb = episode.ids.tvdb,
-            idTmdb = episode.ids.tmdb,
-            type = FANART,
-            family = EPISODE,
-            fileUrl = remoteImage.file_path,
-            thumbnailUrl = "",
-            status = AVAILABLE,
-            source = ImageSource.TMDB,
-          )
+          null -> {
+            Image.createUnavailable(FANART)
+          }
+          else -> {
+            Image(
+              id = -1,
+              idTvdb = episode.ids.tvdb,
+              idTmdb = episode.ids.tmdb,
+              type = FANART,
+              family = EPISODE,
+              fileUrl = remoteImage.file_path,
+              thumbnailUrl = "",
+              status = AVAILABLE,
+              source = ImageSource.TMDB,
+            )
+          }
         }
       } catch (error: Throwable) {
         Timber.w(error)

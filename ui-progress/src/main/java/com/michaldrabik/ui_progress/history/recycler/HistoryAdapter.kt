@@ -34,21 +34,29 @@ internal class HistoryAdapter(
     parent: ViewGroup,
     viewType: Int,
   ) = when (viewType) {
-    VIEW_TYPE_ITEM -> BaseViewHolder(
-      HistoryItemView(parent.context).apply {
-        itemClickListener = this@HistoryAdapter.onItemClick
-        missingImageListener = this@HistoryAdapter.onImageMissing
-        missingTranslationListener = this@HistoryAdapter.onTranslationMissing
-        onDetailsClick = this@HistoryAdapter.onDetailsClick
-      },
-    )
-    VIEW_TYPE_HEADER -> BaseViewHolder(HistoryHeaderView(parent.context))
-    VIEW_TYPE_FILTERS -> BaseViewHolder(
-      HistoryFiltersView(parent.context).apply {
-        onDatesChipClick = this@HistoryAdapter.onDatesFilterClick
-      },
-    )
-    else -> throw IllegalStateException()
+    VIEW_TYPE_ITEM -> {
+      BaseViewHolder(
+        HistoryItemView(parent.context).apply {
+          itemClickListener = this@HistoryAdapter.onItemClick
+          missingImageListener = this@HistoryAdapter.onImageMissing
+          missingTranslationListener = this@HistoryAdapter.onTranslationMissing
+          onDetailsClick = this@HistoryAdapter.onDetailsClick
+        },
+      )
+    }
+    VIEW_TYPE_HEADER -> {
+      BaseViewHolder(HistoryHeaderView(parent.context))
+    }
+    VIEW_TYPE_FILTERS -> {
+      BaseViewHolder(
+        HistoryFiltersView(parent.context).apply {
+          onDatesChipClick = this@HistoryAdapter.onDatesFilterClick
+        },
+      )
+    }
+    else -> {
+      throw IllegalStateException()
+    }
   }
 
   override fun onBindViewHolder(

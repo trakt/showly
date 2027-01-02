@@ -70,17 +70,25 @@ internal class HistoryItemView : ShowView<HistoryListItem.Episode> {
           ?.let { item.dateFormat?.format(it)?.capitalizeWords() }
 
       val episodeTitle = when {
-        item.episode.title.isBlank() -> context.getString(R.string.textTba)
+        item.episode.title.isBlank() -> {
+          context.getString(R.string.textTba)
+        }
         item.translations
           ?.episode
           ?.title
-          ?.isBlank() == false -> item.translations.episode.title
-        item.episode.title == "Episode ${item.episode.number}" -> String.format(
-          ENGLISH,
-          context.getString(R.string.textEpisode),
-          item.episode.number,
-        )
-        else -> item.episode.title
+          ?.isBlank() == false -> {
+          item.translations.episode.title
+        }
+        item.episode.title == "Episode ${item.episode.number}" -> {
+          String.format(
+            ENGLISH,
+            context.getString(R.string.textEpisode),
+            item.episode.number,
+          )
+        }
+        else -> {
+          item.episode.title
+        }
       }
 
       val isNewSeason = item.episode.number == 1

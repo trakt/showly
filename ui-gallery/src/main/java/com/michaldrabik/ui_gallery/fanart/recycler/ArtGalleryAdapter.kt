@@ -45,17 +45,23 @@ class ArtGalleryAdapter(
     parent: ViewGroup,
     viewType: Int,
   ) = when (viewType) {
-    VIEW_TYPE_POSTER -> ViewHolderShow(
-      ArtGalleryPosterView(parent.context).apply {
-        onItemClickListener = this@ArtGalleryAdapter.onItemClickListener
-      },
-    )
-    VIEW_TYPE_FANART -> ViewHolderShow(
-      ArtGalleryFanartView(parent.context).apply {
-        onItemClickListener = this@ArtGalleryAdapter.onItemClickListener
-      },
-    )
-    else -> error("Invalid type")
+    VIEW_TYPE_POSTER -> {
+      ViewHolderShow(
+        ArtGalleryPosterView(parent.context).apply {
+          onItemClickListener = this@ArtGalleryAdapter.onItemClickListener
+        },
+      )
+    }
+    VIEW_TYPE_FANART -> {
+      ViewHolderShow(
+        ArtGalleryFanartView(parent.context).apply {
+          onItemClickListener = this@ArtGalleryAdapter.onItemClickListener
+        },
+      )
+    }
+    else -> {
+      error("Invalid type")
+    }
   }
 
   override fun onBindViewHolder(

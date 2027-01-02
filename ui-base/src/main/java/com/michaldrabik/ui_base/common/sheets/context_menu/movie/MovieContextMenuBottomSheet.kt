@@ -195,21 +195,37 @@ class MovieContextMenuBottomSheet : ContextMenuBottomSheet() {
 
   private fun handleEvent(event: Event<*>) {
     when (val result = event.peek()) {
-      is RemoveTraktUiEvent -> when {
-        result.removeProgress -> openRemoveTraktSheet(
-          R.id.actionMovieItemContextDialogToRemoveTraktProgress,
-          Mode.MOVIE,
-        )
-        result.removeWatchlist -> openRemoveTraktSheet(
-          R.id.actionMovieItemContextDialogToRemoveTraktWatchlist,
-          Mode.MOVIE,
-        )
-        result.removeHidden -> openRemoveTraktSheet(R.id.actionMovieItemContextDialogToRemoveTraktHidden, Mode.MOVIE)
-        else -> close()
+      is RemoveTraktUiEvent -> {
+        when {
+          result.removeProgress -> {
+            openRemoveTraktSheet(
+              R.id.actionMovieItemContextDialogToRemoveTraktProgress,
+              Mode.MOVIE,
+            )
+          }
+          result.removeWatchlist -> {
+            openRemoveTraktSheet(
+              R.id.actionMovieItemContextDialogToRemoveTraktWatchlist,
+              Mode.MOVIE,
+            )
+          }
+          result.removeHidden -> {
+            openRemoveTraktSheet(R.id.actionMovieItemContextDialogToRemoveTraktHidden, Mode.MOVIE)
+          }
+          else -> {
+            close()
+          }
+        }
       }
-      is SelectDateUiEvent -> openDateSelection(result.movie)
-      is FinishUiEvent -> if (result.isSuccess) close()
-      else -> throw IllegalStateException()
+      is SelectDateUiEvent -> {
+        openDateSelection(result.movie)
+      }
+      is FinishUiEvent -> {
+        if (result.isSuccess) close()
+      }
+      else -> {
+        throw IllegalStateException()
+      }
     }
   }
 

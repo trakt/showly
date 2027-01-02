@@ -57,16 +57,26 @@ class PeopleListItemView : FrameLayout {
       viewPersonItemTitle.text = item.person.name
       val mainJob = item.person.jobs.firstOrNull { it != Job.UNKNOWN }
       viewPersonItemHeader.text = when (mainJob) {
-        Job.DIRECTOR -> context.getString(R.string.textDirector)
-        Job.WRITER, Job.STORY -> context.getString(R.string.textWriting)
-        Job.SCREENPLAY -> context.getString(R.string.textScreenplay)
-        Job.MUSIC, Job.ORIGINAL_MUSIC -> context.getString(R.string.textMusic)
-        else -> when (item.person.department) {
-          Department.ACTING -> context.getString(R.string.textActing)
-          Department.DIRECTING -> context.getString(R.string.textDirector)
-          Department.WRITING -> context.getString(R.string.textWriting)
-          Department.SOUND -> context.getString(R.string.textMusic)
-          Department.UNKNOWN -> "-"
+        Job.DIRECTOR -> {
+          context.getString(R.string.textDirector)
+        }
+        Job.WRITER, Job.STORY -> {
+          context.getString(R.string.textWriting)
+        }
+        Job.SCREENPLAY -> {
+          context.getString(R.string.textScreenplay)
+        }
+        Job.MUSIC, Job.ORIGINAL_MUSIC -> {
+          context.getString(R.string.textMusic)
+        }
+        else -> {
+          when (item.person.department) {
+            Department.ACTING -> context.getString(R.string.textActing)
+            Department.DIRECTING -> context.getString(R.string.textDirector)
+            Department.WRITING -> context.getString(R.string.textWriting)
+            Department.SOUND -> context.getString(R.string.textMusic)
+            Department.UNKNOWN -> "-"
+          }
         }
       }
       viewPersonItemDescription.visibleIf(item.person.episodesCount > 0)

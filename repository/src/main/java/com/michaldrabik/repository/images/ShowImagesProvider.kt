@@ -191,12 +191,16 @@ class ShowImagesProvider @Inject constructor(
   ): TmdbImage? {
     val language = translationsRepository.getLanguage()
     val comparator = when (type) {
-      POSTER -> compareBy<TmdbImage> { it.isLanguage(language) }
-        .thenBy { it.isEnglish() }
-        .thenBy { it.isPlain() }
-      else -> compareBy<TmdbImage> { it.isPlain() }
-        .thenBy { it.isLanguage(language) }
-        .thenBy { it.isEnglish() }
+      POSTER -> {
+        compareBy<TmdbImage> { it.isLanguage(language) }
+          .thenBy { it.isEnglish() }
+          .thenBy { it.isPlain() }
+      }
+      else -> {
+        compareBy<TmdbImage> { it.isPlain() }
+          .thenBy { it.isLanguage(language) }
+          .thenBy { it.isEnglish() }
+      }
     }
     return images.maxWithOrNull(comparator.thenBy { it.getVoteScore() })
   }

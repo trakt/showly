@@ -12,12 +12,18 @@ class CollectionItemDiffCallback : DiffUtil.ItemCallback<CollectionListItem>() {
     val areFilters = oldItem is CollectionListItem.FiltersItem && newItem is CollectionListItem.FiltersItem
 
     return when {
-      areMovies -> areItemsTheSame(
-        (oldItem as CollectionListItem.ShowItem),
-        (newItem as CollectionListItem.ShowItem),
-      )
-      areFilters -> true
-      else -> false
+      areMovies -> {
+        areItemsTheSame(
+          (oldItem as CollectionListItem.ShowItem),
+          (newItem as CollectionListItem.ShowItem),
+        )
+      }
+      areFilters -> {
+        true
+      }
+      else -> {
+        false
+      }
     }
   }
 

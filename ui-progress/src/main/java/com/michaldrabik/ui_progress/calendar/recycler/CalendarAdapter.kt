@@ -31,23 +31,31 @@ class CalendarAdapter(
     parent: ViewGroup,
     viewType: Int,
   ) = when (viewType) {
-    VIEW_TYPE_ITEM -> BaseViewHolder(
-      CalendarItemView(parent.context).apply {
-        itemClickListener = this@CalendarAdapter.itemClickListener
-        missingImageListener = this@CalendarAdapter.missingImageListener
-        missingTranslationListener = this@CalendarAdapter.missingTranslationListener
-        detailsClickListener = this@CalendarAdapter.detailsClickListener
-        checkClickListener = this@CalendarAdapter.checkClickListener
-      },
-    )
-    VIEW_TYPE_HEADER -> BaseViewHolder(CalendarHeaderView(parent.context))
-    VIEW_TYPE_FILTERS -> BaseViewHolder(
-      CalendarFiltersView(parent.context).apply {
-        onModeChipClick = this@CalendarAdapter.modeClickListener
-        onPremieresChipClick = this@CalendarAdapter.premieresClickListener
-      },
-    )
-    else -> throw IllegalStateException()
+    VIEW_TYPE_ITEM -> {
+      BaseViewHolder(
+        CalendarItemView(parent.context).apply {
+          itemClickListener = this@CalendarAdapter.itemClickListener
+          missingImageListener = this@CalendarAdapter.missingImageListener
+          missingTranslationListener = this@CalendarAdapter.missingTranslationListener
+          detailsClickListener = this@CalendarAdapter.detailsClickListener
+          checkClickListener = this@CalendarAdapter.checkClickListener
+        },
+      )
+    }
+    VIEW_TYPE_HEADER -> {
+      BaseViewHolder(CalendarHeaderView(parent.context))
+    }
+    VIEW_TYPE_FILTERS -> {
+      BaseViewHolder(
+        CalendarFiltersView(parent.context).apply {
+          onModeChipClick = this@CalendarAdapter.modeClickListener
+          onPremieresChipClick = this@CalendarAdapter.premieresClickListener
+        },
+      )
+    }
+    else -> {
+      throw IllegalStateException()
+    }
   }
 
   override fun onBindViewHolder(

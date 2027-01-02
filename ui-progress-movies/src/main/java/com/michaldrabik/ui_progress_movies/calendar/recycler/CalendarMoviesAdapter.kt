@@ -29,21 +29,29 @@ class CalendarMoviesAdapter(
     parent: ViewGroup,
     viewType: Int,
   ) = when (viewType) {
-    VIEW_TYPE_ITEM -> BaseViewHolder(
-      CalendarMoviesItemView(parent.context).apply {
-        itemClickListener = this@CalendarMoviesAdapter.itemClickListener
-        itemLongClickListener = this@CalendarMoviesAdapter.itemLongClickListener
-        missingImageListener = this@CalendarMoviesAdapter.missingImageListener
-        missingTranslationListener = this@CalendarMoviesAdapter.missingTranslationListener
-      },
-    )
-    VIEW_TYPE_HEADER -> BaseViewHolder(CalendarMoviesHeaderView(parent.context))
-    VIEW_TYPE_FILTERS -> BaseViewHolder(
-      CalendarMoviesFiltersView(parent.context).apply {
-        onModeChipClick = this@CalendarMoviesAdapter.modeClickListener
-      },
-    )
-    else -> throw IllegalStateException()
+    VIEW_TYPE_ITEM -> {
+      BaseViewHolder(
+        CalendarMoviesItemView(parent.context).apply {
+          itemClickListener = this@CalendarMoviesAdapter.itemClickListener
+          itemLongClickListener = this@CalendarMoviesAdapter.itemLongClickListener
+          missingImageListener = this@CalendarMoviesAdapter.missingImageListener
+          missingTranslationListener = this@CalendarMoviesAdapter.missingTranslationListener
+        },
+      )
+    }
+    VIEW_TYPE_HEADER -> {
+      BaseViewHolder(CalendarMoviesHeaderView(parent.context))
+    }
+    VIEW_TYPE_FILTERS -> {
+      BaseViewHolder(
+        CalendarMoviesFiltersView(parent.context).apply {
+          onModeChipClick = this@CalendarMoviesAdapter.modeClickListener
+        },
+      )
+    }
+    else -> {
+      throw IllegalStateException()
+    }
   }
 
   override fun onBindViewHolder(

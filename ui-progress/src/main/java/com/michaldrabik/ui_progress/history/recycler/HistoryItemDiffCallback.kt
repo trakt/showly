@@ -13,16 +13,24 @@ internal class HistoryItemDiffCallback : DiffUtil.ItemCallback<HistoryListItem>(
     val areHeaders = oldItem is HistoryListItem.Header && newItem is HistoryListItem.Header
     val areFilters = oldItem is HistoryListItem.Filters && newItem is HistoryListItem.Filters
     return when {
-      areEpisodes -> areItemsTheSame(
-        (oldItem as HistoryListItem.Episode),
-        (newItem as HistoryListItem.Episode),
-      )
-      areHeaders -> areItemsTheSame(
-        (oldItem as HistoryListItem.Header),
-        (newItem as HistoryListItem.Header),
-      )
-      areFilters -> true
-      else -> false
+      areEpisodes -> {
+        areItemsTheSame(
+          (oldItem as HistoryListItem.Episode),
+          (newItem as HistoryListItem.Episode),
+        )
+      }
+      areHeaders -> {
+        areItemsTheSame(
+          (oldItem as HistoryListItem.Header),
+          (newItem as HistoryListItem.Header),
+        )
+      }
+      areFilters -> {
+        true
+      }
+      else -> {
+        false
+      }
     }
   }
 

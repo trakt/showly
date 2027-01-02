@@ -138,10 +138,14 @@ class ListDetailsMovieItemView : ListDetailsItemView {
   ) {
     var description =
       when {
-        item.translation?.overview.isNullOrBlank() -> movie.overview.ifBlank {
-          context.getString(R.string.textNoDescription)
+        item.translation?.overview.isNullOrBlank() -> {
+          movie.overview.ifBlank {
+            context.getString(R.string.textNoDescription)
+          }
         }
-        else -> item.translation?.overview
+        else -> {
+          item.translation?.overview
+        }
       }
 
     val isMyHidden = item.spoilers.isMyMoviesHidden && item.isWatched

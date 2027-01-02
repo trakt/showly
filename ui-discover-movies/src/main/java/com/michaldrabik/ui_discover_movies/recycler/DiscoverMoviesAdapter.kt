@@ -29,21 +29,27 @@ class DiscoverMoviesAdapter(
     parent: ViewGroup,
     viewType: Int,
   ) = when (viewType) {
-    POSTER.id -> BaseViewHolder(
-      MoviePosterView(parent.context).apply {
-        itemClickListener = this@DiscoverMoviesAdapter.itemClickListener
-        itemLongClickListener = this@DiscoverMoviesAdapter.itemLongClickListener
-        missingImageListener = this@DiscoverMoviesAdapter.missingImageListener
-      },
-    )
-    FANART.id, FANART_WIDE.id -> BaseViewHolder(
-      MovieFanartView(parent.context).apply {
-        itemClickListener = this@DiscoverMoviesAdapter.itemClickListener
-        itemLongClickListener = this@DiscoverMoviesAdapter.itemLongClickListener
-        missingImageListener = this@DiscoverMoviesAdapter.missingImageListener
-      },
-    )
-    else -> throw IllegalStateException("Unknown view type.")
+    POSTER.id -> {
+      BaseViewHolder(
+        MoviePosterView(parent.context).apply {
+          itemClickListener = this@DiscoverMoviesAdapter.itemClickListener
+          itemLongClickListener = this@DiscoverMoviesAdapter.itemLongClickListener
+          missingImageListener = this@DiscoverMoviesAdapter.missingImageListener
+        },
+      )
+    }
+    FANART.id, FANART_WIDE.id -> {
+      BaseViewHolder(
+        MovieFanartView(parent.context).apply {
+          itemClickListener = this@DiscoverMoviesAdapter.itemClickListener
+          itemLongClickListener = this@DiscoverMoviesAdapter.itemLongClickListener
+          missingImageListener = this@DiscoverMoviesAdapter.missingImageListener
+        },
+      )
+    }
+    else -> {
+      throw IllegalStateException("Unknown view type.")
+    }
   }
 
   override fun onBindViewHolder(

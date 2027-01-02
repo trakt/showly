@@ -33,21 +33,27 @@ class ProgressMoviesAdapter(
     viewType: Int,
   ): BaseViewHolder =
     when (viewType) {
-      VIEW_TYPE_MOVIE -> BaseViewHolder(
-        ProgressMoviesItemView(parent.context).apply {
-          itemClickListener = this@ProgressMoviesAdapter.itemClickListener
-          itemLongClickListener = this@ProgressMoviesAdapter.itemLongClickListener
-          checkClickListener = this@ProgressMoviesAdapter.checkClickListener
-          missingImageListener = this@ProgressMoviesAdapter.missingImageListener
-          missingTranslationListener = this@ProgressMoviesAdapter.missingTranslationListener
-        },
-      )
-      VIEW_TYPE_FILTERS -> BaseViewHolder(
-        ProgressMoviesFiltersView(parent.context).apply {
-          onSortChipClicked = this@ProgressMoviesAdapter.sortChipClickListener
-        },
-      )
-      else -> throw IllegalStateException()
+      VIEW_TYPE_MOVIE -> {
+        BaseViewHolder(
+          ProgressMoviesItemView(parent.context).apply {
+            itemClickListener = this@ProgressMoviesAdapter.itemClickListener
+            itemLongClickListener = this@ProgressMoviesAdapter.itemLongClickListener
+            checkClickListener = this@ProgressMoviesAdapter.checkClickListener
+            missingImageListener = this@ProgressMoviesAdapter.missingImageListener
+            missingTranslationListener = this@ProgressMoviesAdapter.missingTranslationListener
+          },
+        )
+      }
+      VIEW_TYPE_FILTERS -> {
+        BaseViewHolder(
+          ProgressMoviesFiltersView(parent.context).apply {
+            onSortChipClicked = this@ProgressMoviesAdapter.sortChipClickListener
+          },
+        )
+      }
+      else -> {
+        throw IllegalStateException()
+      }
     }
 
   override fun onBindViewHolder(

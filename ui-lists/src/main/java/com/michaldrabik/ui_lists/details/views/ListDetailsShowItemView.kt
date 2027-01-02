@@ -142,10 +142,14 @@ class ListDetailsShowItemView : ListDetailsItemView {
     show: Show,
   ) {
     var description = when {
-      item.translation?.overview.isNullOrBlank() -> show.overview.ifBlank {
-        context.getString(R.string.textNoDescription)
+      item.translation?.overview.isNullOrBlank() -> {
+        show.overview.ifBlank {
+          context.getString(R.string.textNoDescription)
+        }
       }
-      else -> item.translation?.overview
+      else -> {
+        item.translation?.overview
+      }
     }
 
     val isMyHidden = item.spoilers.isMyShowsHidden && item.isWatched

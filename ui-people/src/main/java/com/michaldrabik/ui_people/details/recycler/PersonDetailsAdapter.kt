@@ -51,28 +51,42 @@ class PersonDetailsAdapter(
     parent: ViewGroup,
     viewType: Int,
   ) = when (viewType) {
-    VIEW_TYPE_INFO -> BaseViewHolder(
-      PersonDetailsInfoView(parent.context).apply {
-        onLinksClickListener = this@PersonDetailsAdapter.onLinksClickListener
-        onImageClickListener = this@PersonDetailsAdapter.onImageClickListener
-      },
-    )
-    VIEW_TYPE_BIO -> BaseViewHolder(PersonDetailsBioView(parent.context))
-    VIEW_TYPE_CREDIT_ITEM -> BaseViewHolder(
-      PersonDetailsCreditsItemView(parent.context).apply {
-        onItemClickListener = this@PersonDetailsAdapter.onItemClickListener
-        onImageMissingListener = this@PersonDetailsAdapter.onImageMissingListener
-        onTranslationMissingListener = this@PersonDetailsAdapter.onTranslationMissingListener
-      },
-    )
-    VIEW_TYPE_CREDIT_HEADER -> BaseViewHolder(PersonDetailsHeaderView(parent.context))
-    VIEW_TYPE_CREDIT_LOADING -> BaseViewHolder(PersonDetailsLoadingView(parent.context))
-    VIEW_TYPE_CREDIT_FILTERS -> BaseViewHolder(
-      PersonDetailsFiltersView(parent.context).apply {
-        onChipsChangeListener = this@PersonDetailsAdapter.onFiltersChangeListener
-      },
-    )
-    else -> throw IllegalStateException()
+    VIEW_TYPE_INFO -> {
+      BaseViewHolder(
+        PersonDetailsInfoView(parent.context).apply {
+          onLinksClickListener = this@PersonDetailsAdapter.onLinksClickListener
+          onImageClickListener = this@PersonDetailsAdapter.onImageClickListener
+        },
+      )
+    }
+    VIEW_TYPE_BIO -> {
+      BaseViewHolder(PersonDetailsBioView(parent.context))
+    }
+    VIEW_TYPE_CREDIT_ITEM -> {
+      BaseViewHolder(
+        PersonDetailsCreditsItemView(parent.context).apply {
+          onItemClickListener = this@PersonDetailsAdapter.onItemClickListener
+          onImageMissingListener = this@PersonDetailsAdapter.onImageMissingListener
+          onTranslationMissingListener = this@PersonDetailsAdapter.onTranslationMissingListener
+        },
+      )
+    }
+    VIEW_TYPE_CREDIT_HEADER -> {
+      BaseViewHolder(PersonDetailsHeaderView(parent.context))
+    }
+    VIEW_TYPE_CREDIT_LOADING -> {
+      BaseViewHolder(PersonDetailsLoadingView(parent.context))
+    }
+    VIEW_TYPE_CREDIT_FILTERS -> {
+      BaseViewHolder(
+        PersonDetailsFiltersView(parent.context).apply {
+          onChipsChangeListener = this@PersonDetailsAdapter.onFiltersChangeListener
+        },
+      )
+    }
+    else -> {
+      throw IllegalStateException()
+    }
   }
 
   override fun onBindViewHolder(

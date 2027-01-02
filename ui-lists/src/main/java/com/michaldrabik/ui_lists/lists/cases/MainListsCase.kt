@@ -70,10 +70,14 @@ class MainListsCase @Inject constructor(
 
   private fun List<CustomList>.filterByQuery(query: String?) =
     when {
-      query.isNullOrBlank() -> this
-      else -> this.filter {
-        it.name.contains(query, ignoreCase = true) ||
-          it.description?.contains(query, ignoreCase = true) == true
+      query.isNullOrBlank() -> {
+        this
+      }
+      else -> {
+        this.filter {
+          it.name.contains(query, ignoreCase = true) ||
+            it.description?.contains(query, ignoreCase = true) == true
+        }
       }
     }
 

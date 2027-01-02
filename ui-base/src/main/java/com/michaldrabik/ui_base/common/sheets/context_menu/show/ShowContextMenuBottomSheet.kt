@@ -200,17 +200,31 @@ class ShowContextMenuBottomSheet : ContextMenuBottomSheet() {
 
   private fun handleEvent(event: Event<*>) {
     when (val result = event.peek()) {
-      is RemoveTraktUiEvent -> when {
-        result.removeProgress -> openRemoveTraktSheet(R.id.actionShowItemContextDialogToRemoveTraktProgress, Mode.SHOW)
-        result.removeWatchlist -> openRemoveTraktSheet(
-          R.id.actionShowItemContextDialogToRemoveTraktWatchlist,
-          Mode.SHOW,
-        )
-        result.removeHidden -> openRemoveTraktSheet(R.id.actionShowItemContextDialogToRemoveTraktHidden, Mode.SHOW)
-        else -> close()
+      is RemoveTraktUiEvent -> {
+        when {
+          result.removeProgress -> {
+            openRemoveTraktSheet(R.id.actionShowItemContextDialogToRemoveTraktProgress, Mode.SHOW)
+          }
+          result.removeWatchlist -> {
+            openRemoveTraktSheet(
+              R.id.actionShowItemContextDialogToRemoveTraktWatchlist,
+              Mode.SHOW,
+            )
+          }
+          result.removeHidden -> {
+            openRemoveTraktSheet(R.id.actionShowItemContextDialogToRemoveTraktHidden, Mode.SHOW)
+          }
+          else -> {
+            close()
+          }
+        }
       }
-      is FinishUiEvent -> if (result.isSuccess) close()
-      else -> throw IllegalStateException()
+      is FinishUiEvent -> {
+        if (result.isSuccess) close()
+      }
+      else -> {
+        throw IllegalStateException()
+      }
     }
   }
 

@@ -114,17 +114,25 @@ class CalendarWidgetViewsFactory(
         setTextViewText(R.id.calendarWidgetItemBadge, context.getString(R.string.textNewSeason))
       } else {
         val episodeTitle = when {
-          item.episode.title.isBlank() -> context.getString(R.string.textTba)
+          item.episode.title.isBlank() -> {
+            context.getString(R.string.textTba)
+          }
           item.translations
             ?.episode
             ?.title
-            ?.isBlank() == false -> item.translations?.episode?.title
-          item.episode.title == "Episode ${item.episode.number}" -> String.format(
-            Locale.ENGLISH,
-            context.getString(R.string.textEpisode),
-            item.episode.number,
-          )
-          else -> item.episode.title
+            ?.isBlank() == false -> {
+            item.translations?.episode?.title
+          }
+          item.episode.title == "Episode ${item.episode.number}" -> {
+            String.format(
+              Locale.ENGLISH,
+              context.getString(R.string.textEpisode),
+              item.episode.number,
+            )
+          }
+          else -> {
+            item.episode.title
+          }
         }
         val badgeTitle = String
           .format(

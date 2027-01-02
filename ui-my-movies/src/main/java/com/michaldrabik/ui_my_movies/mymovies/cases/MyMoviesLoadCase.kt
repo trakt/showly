@@ -52,15 +52,19 @@ class MyMoviesLoadCase @Inject constructor(
 
   private fun List<MyMoviesItem>.filterByQuery(query: String?) =
     when {
-      query.isNullOrBlank() -> this
-      else -> this.filter {
-        it.movie.title
-          .removeDiacritics()
-          .contains(query, true) ||
-          it.translation
-            ?.title
-            ?.removeDiacritics()
-            ?.contains(query, true) == true
+      query.isNullOrBlank() -> {
+        this
+      }
+      else -> {
+        this.filter {
+          it.movie.title
+            .removeDiacritics()
+            .contains(query, true) ||
+            it.translation
+              ?.title
+              ?.removeDiacritics()
+              ?.contains(query, true) == true
+        }
       }
     }
 

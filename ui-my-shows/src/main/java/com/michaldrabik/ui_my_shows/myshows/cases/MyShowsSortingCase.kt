@@ -15,11 +15,15 @@ class MyShowsSortingCase @Inject constructor(
 
   fun loadSectionSortOrder(section: MyShowsSection) =
     when (section) {
-      ALL -> Pair(
-        settingsRepository.sorting.myShowsAllSortOrder,
-        settingsRepository.sorting.myShowsAllSortType,
-      )
-      else -> error("Should not be used here.")
+      ALL -> {
+        Pair(
+          settingsRepository.sorting.myShowsAllSortOrder,
+          settingsRepository.sorting.myShowsAllSortType,
+        )
+      }
+      else -> {
+        error("Should not be used here.")
+      }
     }
 
   fun setSectionSortOrder(

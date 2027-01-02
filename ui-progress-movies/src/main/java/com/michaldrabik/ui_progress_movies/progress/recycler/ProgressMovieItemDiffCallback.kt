@@ -12,12 +12,18 @@ class ProgressMovieItemDiffCallback : DiffUtil.ItemCallback<ProgressMovieListIte
     val areFilters = oldItem is ProgressMovieListItem.FiltersItem && newItem is ProgressMovieListItem.FiltersItem
 
     return when {
-      areMovies -> areItemsTheSame(
-        (oldItem as ProgressMovieListItem.MovieItem),
-        (newItem as ProgressMovieListItem.MovieItem),
-      )
-      areFilters -> true
-      else -> false
+      areMovies -> {
+        areItemsTheSame(
+          (oldItem as ProgressMovieListItem.MovieItem),
+          (newItem as ProgressMovieListItem.MovieItem),
+        )
+      }
+      areFilters -> {
+        true
+      }
+      else -> {
+        false
+      }
     }
   }
 
@@ -26,12 +32,18 @@ class ProgressMovieItemDiffCallback : DiffUtil.ItemCallback<ProgressMovieListIte
     newItem: ProgressMovieListItem,
   ): Boolean =
     when (oldItem) {
-      is ProgressMovieListItem.MovieItem -> areContentsTheSame(oldItem, (newItem as ProgressMovieListItem.MovieItem))
-      is ProgressMovieListItem.FiltersItem -> areContentsTheSame(
-        oldItem,
-        (newItem as ProgressMovieListItem.FiltersItem),
-      )
-      is ProgressMovieListItem.HeaderItem -> true
+      is ProgressMovieListItem.MovieItem -> {
+        areContentsTheSame(oldItem, (newItem as ProgressMovieListItem.MovieItem))
+      }
+      is ProgressMovieListItem.FiltersItem -> {
+        areContentsTheSame(
+          oldItem,
+          (newItem as ProgressMovieListItem.FiltersItem),
+        )
+      }
+      is ProgressMovieListItem.HeaderItem -> {
+        true
+      }
     }
 
   private fun areItemsTheSame(

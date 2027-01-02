@@ -99,15 +99,19 @@ class MyShowsLoadShowsCase @Inject constructor(
 
   private fun List<MyShowsItem>.filterByQuery(query: String?) =
     when {
-      query.isNullOrBlank() -> this
-      else -> this.filter {
-        it.show.title
-          .removeDiacritics()
-          .contains(query, true) ||
-          it.translation
-            ?.title
-            ?.removeDiacritics()
-            ?.contains(query, true) == true
+      query.isNullOrBlank() -> {
+        this
+      }
+      else -> {
+        this.filter {
+          it.show.title
+            .removeDiacritics()
+            .contains(query, true) ||
+            it.translation
+              ?.title
+              ?.removeDiacritics()
+              ?.contains(query, true) == true
+        }
       }
     }
 

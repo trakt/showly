@@ -75,10 +75,14 @@ class RemoveTraktWatchlistBottomSheet :
 
   private fun renderSnackbar(message: MessageEvent) {
     when (message) {
-      is MessageEvent.Info -> binding.viewRemoveTraktWatchlistSnackHost.showInfoSnackbar(getString(message.textRestId))
-      is MessageEvent.Error -> binding.viewRemoveTraktWatchlistSnackHost.showErrorSnackbar(
-        getString(message.textRestId),
-      )
+      is MessageEvent.Info -> {
+        binding.viewRemoveTraktWatchlistSnackHost.showInfoSnackbar(getString(message.textRestId))
+      }
+      is MessageEvent.Error -> {
+        binding.viewRemoveTraktWatchlistSnackHost.showErrorSnackbar(
+          getString(message.textRestId),
+        )
+      }
     }
   }
 }

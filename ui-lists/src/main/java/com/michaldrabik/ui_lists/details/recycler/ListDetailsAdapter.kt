@@ -104,13 +104,19 @@ class ListDetailsAdapter(
   ) {
     val item = items[position]
     when (holder.itemViewType) {
-      VIEW_TYPE_SHOW -> when (listViewMode) {
-        LIST_NORMAL -> (holder.itemView as ListDetailsShowItemView).bind(item)
+      VIEW_TYPE_SHOW -> {
+        when (listViewMode) {
+          LIST_NORMAL -> (holder.itemView as ListDetailsShowItemView).bind(item)
+        }
       }
-      VIEW_TYPE_MOVIE -> when (listViewMode) {
-        LIST_NORMAL -> (holder.itemView as ListDetailsMovieItemView).bind(item)
+      VIEW_TYPE_MOVIE -> {
+        when (listViewMode) {
+          LIST_NORMAL -> (holder.itemView as ListDetailsMovieItemView).bind(item)
+        }
       }
-      else -> throw IllegalStateException()
+      else -> {
+        throw IllegalStateException()
+      }
     }
   }
 

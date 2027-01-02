@@ -12,16 +12,24 @@ class CalendarItemDiffCallback : DiffUtil.ItemCallback<CalendarListItem>() {
     val areHeaders = oldItem is CalendarListItem.Header && newItem is CalendarListItem.Header
     val areFilters = oldItem is CalendarListItem.Filters && newItem is CalendarListItem.Filters
     return when {
-      areEpisodes -> areItemsTheSame(
-        (oldItem as CalendarListItem.Episode),
-        (newItem as CalendarListItem.Episode),
-      )
-      areHeaders -> areItemsTheSame(
-        (oldItem as CalendarListItem.Header),
-        (newItem as CalendarListItem.Header),
-      )
-      areFilters -> true
-      else -> false
+      areEpisodes -> {
+        areItemsTheSame(
+          (oldItem as CalendarListItem.Episode),
+          (newItem as CalendarListItem.Episode),
+        )
+      }
+      areHeaders -> {
+        areItemsTheSame(
+          (oldItem as CalendarListItem.Header),
+          (newItem as CalendarListItem.Header),
+        )
+      }
+      areFilters -> {
+        true
+      }
+      else -> {
+        false
+      }
     }
   }
 

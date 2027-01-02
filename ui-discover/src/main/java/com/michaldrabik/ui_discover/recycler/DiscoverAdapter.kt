@@ -28,27 +28,35 @@ class DiscoverAdapter(
     parent: ViewGroup,
     viewType: Int,
   ) = when (viewType) {
-    POSTER.id -> BaseViewHolder(
-      ShowPosterView(parent.context).apply {
-        itemClickListener = this@DiscoverAdapter.itemClickListener
-        itemLongClickListener = this@DiscoverAdapter.itemLongClickListener
-        missingImageListener = this@DiscoverAdapter.missingImageListener
-      },
-    )
-    FANART.id, FANART_WIDE.id -> BaseViewHolder(
-      ShowFanartView(parent.context).apply {
-        itemClickListener = this@DiscoverAdapter.itemClickListener
-        itemLongClickListener = this@DiscoverAdapter.itemLongClickListener
-        missingImageListener = this@DiscoverAdapter.missingImageListener
-      },
-    )
-    TWITTER.id -> BaseViewHolder(
-      ShowTwitterView(parent.context).apply {
-        itemClickListener = this@DiscoverAdapter.itemClickListener
-        twitterCancelClickListener = this@DiscoverAdapter.twitterCancelClickListener
-      },
-    )
-    else -> throw IllegalStateException("Unknown view type.")
+    POSTER.id -> {
+      BaseViewHolder(
+        ShowPosterView(parent.context).apply {
+          itemClickListener = this@DiscoverAdapter.itemClickListener
+          itemLongClickListener = this@DiscoverAdapter.itemLongClickListener
+          missingImageListener = this@DiscoverAdapter.missingImageListener
+        },
+      )
+    }
+    FANART.id, FANART_WIDE.id -> {
+      BaseViewHolder(
+        ShowFanartView(parent.context).apply {
+          itemClickListener = this@DiscoverAdapter.itemClickListener
+          itemLongClickListener = this@DiscoverAdapter.itemLongClickListener
+          missingImageListener = this@DiscoverAdapter.missingImageListener
+        },
+      )
+    }
+    TWITTER.id -> {
+      BaseViewHolder(
+        ShowTwitterView(parent.context).apply {
+          itemClickListener = this@DiscoverAdapter.itemClickListener
+          twitterCancelClickListener = this@DiscoverAdapter.twitterCancelClickListener
+        },
+      )
+    }
+    else -> {
+      throw IllegalStateException("Unknown view type.")
+    }
   }
 
   override fun onBindViewHolder(

@@ -28,10 +28,14 @@ data class Episode(
   fun hasAired(season: Season): Boolean {
     val nowUtc = nowUtc()
     return when (firstAired) {
-      null -> season.episodes.any {
-        it.number > number && (it.firstAired != null && nowUtc.isAfter(it.firstAired))
+      null -> {
+        season.episodes.any {
+          it.number > number && (it.firstAired != null && nowUtc.isAfter(it.firstAired))
+        }
       }
-      else -> nowUtc.isAfter(firstAired)
+      else -> {
+        nowUtc.isAfter(firstAired)
+      }
     }
   }
 }

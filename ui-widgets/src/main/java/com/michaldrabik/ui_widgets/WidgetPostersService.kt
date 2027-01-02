@@ -93,8 +93,12 @@ class WidgetPostersService : JobIntentService() {
       val cachedImage = findCachedImage(mode, ids)
       val image = if (cachedImage.status == UNKNOWN) loadRemoteImage(mode, ids) else cachedImage
       when {
-        image.status != AVAILABLE -> false
-        isFileCached(image.fullFileUrl) -> cachedImage.status == UNKNOWN
+        image.status != AVAILABLE -> {
+          false
+        }
+        isFileCached(image.fullFileUrl) -> {
+          cachedImage.status == UNKNOWN
+        }
         else -> {
           downloadFile(image.fullFileUrl)
           true

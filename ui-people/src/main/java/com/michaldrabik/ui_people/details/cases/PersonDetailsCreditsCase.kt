@@ -82,19 +82,25 @@ class PersonDetailsCreditsCase @Inject constructor(
       ).map {
         async {
           when {
-            it.show != null -> createShowItem(
-              show = it.requireShow(),
-              myShowsIds = myShowsIds,
-              watchlistShowsId = watchlistShowsId,
-              spoilersSettings = spoilers,
-            )
-            it.movie != null -> createMovieItem(
-              movie = it.requireMovie(),
-              myMoviesIds = myMoviesIds,
-              watchlistMoviesId = watchlistMoviesIds,
-              spoilersSettings = spoilers,
-            )
-            else -> throw IllegalStateException()
+            it.show != null -> {
+              createShowItem(
+                show = it.requireShow(),
+                myShowsIds = myShowsIds,
+                watchlistShowsId = watchlistShowsId,
+                spoilersSettings = spoilers,
+              )
+            }
+            it.movie != null -> {
+              createMovieItem(
+                movie = it.requireMovie(),
+                myMoviesIds = myMoviesIds,
+                watchlistMoviesId = watchlistMoviesIds,
+                spoilersSettings = spoilers,
+              )
+            }
+            else -> {
+              throw IllegalStateException()
+            }
           }
         }
       }.awaitAll()

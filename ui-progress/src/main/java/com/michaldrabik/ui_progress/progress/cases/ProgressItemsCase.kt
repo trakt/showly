@@ -176,13 +176,17 @@ class ProgressItemsCase @Inject constructor(
     when (nextEpisodeType) {
       LAST_WATCHED -> {
         when (val lastWatchedEpisode = localSource.episodes.getLastWatched(showId)) {
-          null -> localSource.episodes.getFirstUnwatched(showId, upcomingLimit)
-          else -> localSource.episodes.getFirstUnwatchedAfterEpisode(
-            showId,
-            lastWatchedEpisode.seasonNumber,
-            lastWatchedEpisode.episodeNumber,
-            upcomingLimit,
-          )
+          null -> {
+            localSource.episodes.getFirstUnwatched(showId, upcomingLimit)
+          }
+          else -> {
+            localSource.episodes.getFirstUnwatchedAfterEpisode(
+              showId,
+              lastWatchedEpisode.seasonNumber,
+              lastWatchedEpisode.episodeNumber,
+              upcomingLimit,
+            )
+          }
         }
       }
       OLDEST -> {

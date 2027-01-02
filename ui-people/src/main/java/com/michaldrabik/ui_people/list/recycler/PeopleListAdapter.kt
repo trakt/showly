@@ -32,13 +32,19 @@ class PeopleListAdapter(
     parent: ViewGroup,
     viewType: Int,
   ) = when (viewType) {
-    VIEW_TYPE_HEADER -> BaseViewHolder(PeopleListHeaderView(parent.context))
-    VIEW_TYPE_ITEM -> BaseViewHolder(
-      PeopleListItemView(parent.context).apply {
-        onItemClickListener = this@PeopleListAdapter.onItemClickListener
-      },
-    )
-    else -> throw IllegalStateException()
+    VIEW_TYPE_HEADER -> {
+      BaseViewHolder(PeopleListHeaderView(parent.context))
+    }
+    VIEW_TYPE_ITEM -> {
+      BaseViewHolder(
+        PeopleListItemView(parent.context).apply {
+          onItemClickListener = this@PeopleListAdapter.onItemClickListener
+        },
+      )
+    }
+    else -> {
+      throw IllegalStateException()
+    }
   }
 
   override fun onBindViewHolder(

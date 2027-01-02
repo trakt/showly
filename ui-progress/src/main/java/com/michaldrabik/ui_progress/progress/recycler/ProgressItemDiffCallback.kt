@@ -12,16 +12,24 @@ class ProgressItemDiffCallback : DiffUtil.ItemCallback<ProgressListItem>() {
     val areHeaders = oldItem is ProgressListItem.Header && newItem is ProgressListItem.Header
     val areFilters = oldItem is ProgressListItem.Filters && newItem is ProgressListItem.Filters
     return when {
-      areEpisodes -> areItemsTheSame(
-        (oldItem as ProgressListItem.Episode),
-        (newItem as ProgressListItem.Episode),
-      )
-      areHeaders -> areItemsTheSame(
-        (oldItem as ProgressListItem.Header),
-        (newItem as ProgressListItem.Header),
-      )
-      areFilters -> true
-      else -> false
+      areEpisodes -> {
+        areItemsTheSame(
+          (oldItem as ProgressListItem.Episode),
+          (newItem as ProgressListItem.Episode),
+        )
+      }
+      areHeaders -> {
+        areItemsTheSame(
+          (oldItem as ProgressListItem.Header),
+          (newItem as ProgressListItem.Header),
+        )
+      }
+      areFilters -> {
+        true
+      }
+      else -> {
+        false
+      }
     }
   }
 
