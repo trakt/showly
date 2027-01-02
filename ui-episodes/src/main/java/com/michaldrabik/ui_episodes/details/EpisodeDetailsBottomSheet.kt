@@ -132,12 +132,16 @@ class EpisodeDetailsBottomSheet : BaseBottomSheetFragment(R.layout.view_episode_
     binding.run {
       val (showIds, episode, _, isWatched, showTabs) = options
       episodeDetailsTitle.text = when (episode.title) {
-        "Episode ${episode.number}" -> String.format(
-          ENGLISH,
-          requireContext().getString(R.string.textEpisode),
-          episode.number,
-        )
-        else -> episode.title
+        "Episode ${episode.number}" -> {
+          String.format(
+            ENGLISH,
+            requireContext().getString(R.string.textEpisode),
+            episode.number,
+          )
+        }
+        else -> {
+          episode.title
+        }
       }
       episodeDetailsOverview.text = episode.overview.ifBlank { getString(R.string.textNoDescription) }
       episodeDetailsRatingLayout.visibleIf(episode.votes > 0)
@@ -212,7 +216,9 @@ class EpisodeDetailsBottomSheet : BaseBottomSheetFragment(R.layout.view_episode_
         rating?.let { state ->
           episodeDetailsRateProgress.visibleIf(state.rateLoading == true)
           episodeDetailsRateButton.visibleIf(state.rateLoading == false, gone = false)
-          episodeDetailsRateButton.isEnabled = state.rateLoading == false
+          episodeDetailsRateButton.isEnabled =
+            state.rateLoading == false && !isCommentsLoading && state.isRateAllowed(isWatched)
+          episodeDetailsRateButton.alpha = if (state.isRateAllowed(isWatched)) 1.0F else 0.35F
           episodeDetailsRateButton.onClick { openRateDialog() }
           if (state.hasRating()) {
             episodeDetailsRateButton.text = "${state.userRating?.rating} / 10"
@@ -225,7 +231,6 @@ class EpisodeDetailsBottomSheet : BaseBottomSheetFragment(R.layout.view_episode_
           episodeDetailsCommentsProgress.visibleIf(it)
           episodeDetailsCommentsButton.visibleIf(!it, gone = false)
           episodeDetailsCommentsButton.isEnabled = !it
-          episodeDetailsRateButton.isEnabled = !it
         }
         renderTitle(translation, spoilers)
         renderDescription(translation, spoilers)
@@ -451,11 +456,15 @@ class EpisodeDetailsBottomSheet : BaseBottomSheetFragment(R.layout.view_episode_
       }
     }
     val bundle = when {
-      comment != null -> bundleOf(
-        ARG_COMMENT_ID to comment.getReplyId(),
-        ARG_REPLY_USER to comment.user.username,
-      )
-      else -> bundleOf(ARG_EPISODE_ID to options.episode.ids.trakt.id)
+      comment != null -> {
+        bundleOf(
+          ARG_COMMENT_ID to comment.getReplyId(),
+          ARG_REPLY_USER to comment.user.username,
+        )
+      }
+      else -> {
+        bundleOf(ARG_EPISODE_ID to options.episode.ids.trakt.id)
+      }
     }
     navigateTo(R.id.actionEpisodeDetailsDialogToPostComment, bundle)
   }

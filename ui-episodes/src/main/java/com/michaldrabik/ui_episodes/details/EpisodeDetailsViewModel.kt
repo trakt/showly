@@ -64,6 +64,7 @@ class EpisodeDetailsViewModel @Inject constructor(
   private val commentsLoadingState = MutableStateFlow(false)
   private val signedInState = MutableStateFlow(false)
   private val ratingState = MutableStateFlow<RatingState?>(null)
+  private val watchedState = MutableStateFlow(false)
   private val translationState = MutableStateFlow<Translation?>(null)
   private val lastWatchedAtState = MutableStateFlow<ZonedDateTime?>(null)
   private val dateFormatState = MutableStateFlow<DateTimeFormatter?>(null)
@@ -174,6 +175,7 @@ class EpisodeDetailsViewModel @Inject constructor(
     viewModelScope.launch {
       try {
         ratingState.value = RatingState(rateLoading = true)
+        watchedState.value = ratingsRepository.shows.isWatched(episode)
         val rating = ratingsRepository.shows.loadRating(episode)
         ratingState.value = RatingState(rateLoading = false, userRating = rating)
       } catch (error: Throwable) {
@@ -284,7 +286,8 @@ class EpisodeDetailsViewModel @Inject constructor(
     commentsDateFormatState,
     spoilersState,
     lastWatchedAtState,
-  ) { s1, s2, s3, s4, s5, s6, s7, s8, s9, s10, s11, s12 ->
+    watchedState,
+  ) { s1, s2, s3, s4, s5, s6, s7, s8, s9, s10, s11, s12, s13 ->
     EpisodeDetailsUiState(
       image = s1,
       isImageLoading = s2,
@@ -298,6 +301,7 @@ class EpisodeDetailsViewModel @Inject constructor(
       commentsDateFormat = s10,
       spoilers = s11,
       lastWatchedAt = s12,
+      isWatched = s13,
     )
   }.stateIn(
     scope = viewModelScope,

@@ -10,6 +10,7 @@ import androidx.room.Query
 import androidx.room.Transaction
 import com.michaldrabik.data_local.database.model.Episode
 import com.michaldrabik.data_local.sources.EpisodesLocalDataSource
+import kotlinx.coroutines.flow.Flow
 
 @Dao
 interface EpisodesDao : EpisodesLocalDataSource {
@@ -36,6 +37,9 @@ interface EpisodesDao : EpisodesLocalDataSource {
     showTraktId: Long,
     episodeTraktId: Long,
   ): Boolean
+
+  @Query("SELECT EXISTS(SELECT 1 FROM episodes WHERE id_show_trakt = :showTraktId AND is_watched = 1)")
+  override fun observeIsShowWatched(showTraktId: Long): Flow<Boolean>
 
   @Query("SELECT * FROM episodes WHERE id_trakt IN(:episodesIds)")
   override suspend fun getAll(episodesIds: List<Long>): List<Episode>

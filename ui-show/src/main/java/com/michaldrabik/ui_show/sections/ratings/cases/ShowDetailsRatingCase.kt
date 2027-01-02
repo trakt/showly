@@ -13,6 +13,8 @@ class ShowDetailsRatingCase @Inject constructor(
   private val ratingsRepository: RatingsRepository,
 ) {
 
+  fun observeIsWatched(show: Show) = ratingsRepository.shows.observeIsWatched(show)
+
   suspend fun loadRating(show: Show) =
     withContext(dispatchers.IO) {
       ratingsRepository.shows.loadRatings(listOf(show)).firstOrNull()

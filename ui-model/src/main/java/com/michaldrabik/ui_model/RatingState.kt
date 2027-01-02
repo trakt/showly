@@ -6,4 +6,6 @@ data class RatingState(
 ) {
 
   fun hasRating() = userRating != null && userRating.rating > 0
+
+  fun isRateAllowed(isWatched: Boolean) = isWatched || hasRating()
 }

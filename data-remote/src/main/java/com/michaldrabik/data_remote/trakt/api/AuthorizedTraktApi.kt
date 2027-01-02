@@ -8,6 +8,7 @@ import com.michaldrabik.data_remote.trakt.model.CustomList
 import com.michaldrabik.data_remote.trakt.model.Episode
 import com.michaldrabik.data_remote.trakt.model.HiddenItem
 import com.michaldrabik.data_remote.trakt.model.Movie
+import com.michaldrabik.data_remote.trakt.model.RatingSyncResult
 import com.michaldrabik.data_remote.trakt.model.Season
 import com.michaldrabik.data_remote.trakt.model.Show
 import com.michaldrabik.data_remote.trakt.model.SyncActivity
@@ -266,50 +267,52 @@ internal class AuthorizedTraktApi(
     syncService.postRemoveRating(body)
   }
 
-  override suspend fun postRatings(request: RatingRequest) = syncService.postRating(request)
+  override suspend fun postRatings(request: RatingRequest) {
+    syncService.postRating(request)
+  }
 
   override suspend fun postRating(
     movie: Movie,
     rating: Int,
     ratedAt: String,
-  ) {
+  ): RatingSyncResult {
     val requestIds = RatingRequestIds(movie.ids?.trakt ?: -1)
     val requestValue = RatingRequestValue(rating, ratedAt, requestIds)
     val body = RatingRequest(movies = listOf(requestValue))
-    syncService.postRating(body)
+    return syncService.postRating(body)
   }
 
   override suspend fun postRating(
     show: Show,
     rating: Int,
     ratedAt: String,
-  ) {
+  ): RatingSyncResult {
     val requestIds = RatingRequestIds(show.ids?.trakt ?: -1)
     val requestValue = RatingRequestValue(rating, ratedAt, requestIds)
     val body = RatingRequest(shows = listOf(requestValue))
-    syncService.postRating(body)
+    return syncService.postRating(body)
   }
 
   override suspend fun postRating(
     episode: Episode,
     rating: Int,
     ratedAt: String,
-  ) {
+  ): RatingSyncResult {
     val requestIds = RatingRequestIds(episode.ids?.trakt ?: -1)
     val requestValue = RatingRequestValue(rating, ratedAt, requestIds)
     val body = RatingRequest(episodes = listOf(requestValue))
-    syncService.postRating(body)
+    return syncService.postRating(body)
   }
 
   override suspend fun postRating(
     season: Season,
     rating: Int,
     ratedAt: String,
-  ) {
+  ): RatingSyncResult {
     val requestIds = RatingRequestIds(season.ids?.trakt ?: -1)
     val requestValue = RatingRequestValue(rating, ratedAt, requestIds)
     val body = RatingRequest(seasons = listOf(requestValue))
-    syncService.postRating(body)
+    return syncService.postRating(body)
   }
 
   override suspend fun fetchShowsRatings() = syncService.fetchShowsRatings()

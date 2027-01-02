@@ -18,6 +18,7 @@ data class EpisodeDetailsUiState(
   val isSignedIn: Boolean = false,
   val lastWatchedAt: ZonedDateTime? = null,
   val rating: RatingState? = null,
+  val isWatched: Boolean = false,
   val translation: Translation? = null,
   val dateFormat: DateTimeFormatter? = null,
   val commentsDateFormat: DateTimeFormatter? = null,

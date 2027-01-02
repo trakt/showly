@@ -201,6 +201,8 @@ class ShowDetailsEpisodesFragment :
 
       val ratingState = season.userRating
       episodesSeasonRateButton.visibleIf(ratingState.userRating == null)
+      episodesSeasonRateButton.isEnabled = ratingState.isRateAllowed(season.episodes.any { it.isWatched })
+      episodesSeasonRateButton.alpha = if (episodesSeasonRateButton.isEnabled) 1.0F else 0.35F
       episodesSeasonMyStarIcon.visibleIf(ratingState.userRating != null)
       episodesSeasonMyRating.visibleIf(ratingState.userRating != null)
       ratingState.userRating?.let {

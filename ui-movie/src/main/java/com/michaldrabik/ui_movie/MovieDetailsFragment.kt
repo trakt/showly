@@ -241,7 +241,7 @@ class MovieDetailsFragment : BaseFragment<MovieDetailsViewModel>(R.layout.fragme
             }
           movieDetailsManageListsLabel.text = text
         }
-        ratingState?.let { renderRating(it) }
+        ratingState?.let { renderRating(it, isWatched = followedState?.isMyMovie == true) }
       }
     }
   }
@@ -299,13 +299,19 @@ class MovieDetailsFragment : BaseFragment<MovieDetailsViewModel>(R.layout.fragme
   ) {
     val country = if (movie.country.isNotBlank()) String.format(ENGLISH, "(%s)", movie.country) else ""
     val releaseDate = when {
-      movie.released != null -> String.format(
-        ENGLISH,
-        "%s",
-        meta?.dateFormat?.format(movie.released)?.capitalizeWords(),
-      )
-      movie.year > 0 -> movie.year.toString()
-      else -> ""
+      movie.released != null -> {
+        String.format(
+          ENGLISH,
+          "%s",
+          meta?.dateFormat?.format(movie.released)?.capitalizeWords(),
+        )
+      }
+      movie.year > 0 -> {
+        movie.year.toString()
+      }
+      else -> {
+        ""
+      }
     }
     val genres = movie.genres
       .take(5)
@@ -328,9 +334,12 @@ class MovieDetailsFragment : BaseFragment<MovieDetailsViewModel>(R.layout.fragme
     binding.movieDetailsExtraInfo.text = extraInfoText
   }
 
-  private fun renderRating(rating: RatingState) {
+  private fun renderRating(
+    rating: RatingState,
+    isWatched: Boolean,
+  ) {
     with(binding.movieDetailsActions.rateChip) {
-      isEnabled = rating.rateLoading == false
+      isEnabled = rating.rateLoading == false && rating.isRateAllowed(isWatched)
       alpha = if (isEnabled) 1.0F else 0.35F
 
       text = if (rating.hasRating()) {

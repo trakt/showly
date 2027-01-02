@@ -14,6 +14,8 @@ sealed class ShowlyError(
 
   object AccountLimitsError : ShowlyError("AccountLimitsError")
 
+  object NotWatchedError : ShowlyError("NotWatchedError")
+
   data class UnauthorizedError(
     val errorMessage: String?,
   ) : ShowlyError(errorMessage)
