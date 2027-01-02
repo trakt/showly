@@ -10,6 +10,7 @@ import javax.inject.Singleton
 /**
  * Sends a rating that Trakt accepts only for a watched item.
  * A watch marked in the app reaches Trakt with a delay, so a refused rating is retried while Quick Sync delivers it.
+ * If the watch still is not there, the rating is kept locally and the full sync exports it after the watch history.
  */
 @Singleton
 class WatchedRatingSender @Inject constructor(
@@ -34,6 +35,5 @@ class WatchedRatingSender @Inject constructor(
         if (!postRating().hasNotWatched()) return
       }
     }
-    throw ShowlyError.WatchNotSyncedError
   }
 }

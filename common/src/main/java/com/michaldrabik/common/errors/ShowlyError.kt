@@ -16,8 +16,6 @@ sealed class ShowlyError(
 
   object NotWatchedError : ShowlyError("NotWatchedError")
 
-  object WatchNotSyncedError : ShowlyError("WatchNotSyncedError")
-
   data class UnauthorizedError(
     val errorMessage: String?,
   ) : ShowlyError(errorMessage)

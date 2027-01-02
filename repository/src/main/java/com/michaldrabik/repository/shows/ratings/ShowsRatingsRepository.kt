@@ -14,6 +14,7 @@ import com.michaldrabik.ui_model.Season
 import com.michaldrabik.ui_model.Show
 import com.michaldrabik.ui_model.TraktRating
 import kotlinx.coroutines.CoroutineExceptionHandler
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.supervisorScope
 import timber.log.Timber
@@ -156,6 +157,16 @@ class ShowsRatingsRepository @Inject constructor(
     }
   }
 
+  fun observeIsWatched(show: Show): Flow<Boolean> = localSource.episodes.observeIsShowWatched(show.traktId)
+
+  suspend fun isWatched(show: Show): Boolean = localSource.episodes.getAllByShowId(show.traktId).any { it.isWatched }
+
+  suspend fun isWatched(season: Season): Boolean =
+    localSource.episodes.getAllForSeason(season.ids.trakt.id).any { it.isWatched }
+
+  suspend fun isWatched(episode: Episode): Boolean =
+    localSource.episodes.getAll(listOf(episode.ids.trakt.id)).any { it.isWatched }
+
   suspend fun loadRating(episode: Episode): TraktRating? {
     val rating = localSource.ratings.getAllByType(listOf(episode.ids.trakt.id), TYPE_EPISODE)
     return rating.firstOrNull()?.let {
@@ -178,7 +189,7 @@ class ShowsRatingsRepository @Inject constructor(
     val ratedAt = nowUtc()
     if (withSync) {
       ratingSender.send(
-        isWatchedLocally = { localSource.episodes.getAllByShowId(show.traktId).any { it.isWatched } },
+        isWatchedLocally = { isWatched(show) },
         postRating = {
           remoteSource.postRating(
             mappers.show.toNetwork(show),
@@ -200,7 +211,7 @@ class ShowsRatingsRepository @Inject constructor(
     val ratedAt = nowUtc()
     if (withSync) {
       ratingSender.send(
-        isWatchedLocally = { localSource.episodes.getAll(listOf(episode.ids.trakt.id)).any { it.isWatched } },
+        isWatchedLocally = { isWatched(episode) },
         postRating = {
           remoteSource.postRating(
             mappers.episode.toNetwork(episode),
@@ -222,7 +233,7 @@ class ShowsRatingsRepository @Inject constructor(
     val ratedAt = nowUtc()
     if (withSync) {
       ratingSender.send(
-        isWatchedLocally = { localSource.episodes.getAllForSeason(season.ids.trakt.id).any { it.isWatched } },
+        isWatchedLocally = { isWatched(season) },
         postRating = {
           remoteSource.postRating(
             mappers.season.toNetwork(season),

@@ -39,12 +39,15 @@ import com.michaldrabik.ui_show.helpers.ShowDetailsMeta
 import com.michaldrabik.ui_show.sections.ratings.cases.ShowDetailsRatingCase
 import com.michaldrabik.ui_show.sections.seasons.helpers.SeasonsCache
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import timber.log.Timber
@@ -81,6 +84,11 @@ class ShowDetailsViewModel @Inject constructor(
   private val listsCountState = MutableStateFlow(0)
   private val spoilersState = MutableStateFlow<SpoilersSettings?>(null)
   private val metaState = MutableStateFlow<ShowDetailsMeta?>(null)
+
+  @OptIn(ExperimentalCoroutinesApi::class)
+  private val watchedState = showState.flatMapLatest { show ->
+    show?.let { ratingsCase.observeIsWatched(it) } ?: flowOf(false)
+  }
 
   val parentShowState = showState.asStateFlow()
   val parentFollowedState = followedState.asStateFlow()
@@ -308,7 +316,8 @@ class ShowDetailsViewModel @Inject constructor(
     listsCountState,
     metaState,
     spoilersState,
-  ) { s1, s2, s3, s4, s5, s6, s7, s8, s9 ->
+    watchedState,
+  ) { s1, s2, s3, s4, s5, s6, s7, s8, s9, s10 ->
     ShowDetailsUiState(
       show = s1,
       showLoading = s2,
@@ -319,6 +328,7 @@ class ShowDetailsViewModel @Inject constructor(
       listsCount = s7,
       meta = s8,
       spoilers = s9,
+      isWatched = s10,
     )
   }.stateIn(
     scope = viewModelScope,

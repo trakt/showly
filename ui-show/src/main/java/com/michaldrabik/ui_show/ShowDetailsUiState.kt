@@ -14,6 +14,7 @@ data class ShowDetailsUiState(
   val listsCount: Int? = null,
   val followedState: FollowedState? = null,
   val ratingState: RatingState? = null,
+  val isWatched: Boolean = false,
   val translation: Translation? = null,
   val meta: ShowDetailsMeta? = null,
   val spoilers: SpoilersSettings? = null,

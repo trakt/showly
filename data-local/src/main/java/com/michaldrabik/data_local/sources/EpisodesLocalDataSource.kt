@@ -3,6 +3,7 @@
 package com.michaldrabik.data_local.sources
 
 import com.michaldrabik.data_local.database.model.Episode
+import kotlinx.coroutines.flow.Flow
 
 interface EpisodesLocalDataSource {
 
@@ -19,6 +20,8 @@ interface EpisodesLocalDataSource {
     showTraktId: Long,
     episodeTraktId: Long,
   ): Boolean
+
+  fun observeIsShowWatched(showTraktId: Long): Flow<Boolean>
 
   suspend fun getById(
     showTraktId: Long,

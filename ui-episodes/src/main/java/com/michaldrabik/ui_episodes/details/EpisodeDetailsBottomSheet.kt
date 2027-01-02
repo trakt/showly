@@ -212,7 +212,9 @@ class EpisodeDetailsBottomSheet : BaseBottomSheetFragment(R.layout.view_episode_
         rating?.let { state ->
           episodeDetailsRateProgress.visibleIf(state.rateLoading == true)
           episodeDetailsRateButton.visibleIf(state.rateLoading == false, gone = false)
-          episodeDetailsRateButton.isEnabled = state.rateLoading == false
+          episodeDetailsRateButton.isEnabled =
+            state.rateLoading == false && !isCommentsLoading && state.isRateAllowed(isWatched)
+          episodeDetailsRateButton.alpha = if (state.isRateAllowed(isWatched)) 1.0F else 0.35F
           episodeDetailsRateButton.onClick { openRateDialog() }
           if (state.hasRating()) {
             episodeDetailsRateButton.text = "${state.userRating?.rating} / 10"
@@ -225,7 +227,6 @@ class EpisodeDetailsBottomSheet : BaseBottomSheetFragment(R.layout.view_episode_
           episodeDetailsCommentsProgress.visibleIf(it)
           episodeDetailsCommentsButton.visibleIf(!it, gone = false)
           episodeDetailsCommentsButton.isEnabled = !it
-          episodeDetailsRateButton.isEnabled = !it
         }
         renderTitle(translation, spoilers)
         renderDescription(translation, spoilers)

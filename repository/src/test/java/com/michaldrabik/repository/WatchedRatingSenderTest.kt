@@ -77,18 +77,18 @@ class WatchedRatingSenderTest : BaseMockTest() {
     }
 
   @Test
-  fun `Should ask for a sync when the watch never arrives`() =
+  fun `Should accept the rating when the watch never arrives`() =
     runTest {
       givenQuickSync(isEnabled = true)
-      assertThat(send(isWatched = true, refused)).isEqualTo(ShowlyError.WatchNotSyncedError)
+      assertThat(send(isWatched = true, refused)).isNull()
       assertThat(posts).isEqualTo(5)
     }
 
   @Test
-  fun `Should not wait when Quick Sync is off`() =
+  fun `Should accept the rating without waiting when Quick Sync is off`() =
     runTest {
       givenQuickSync(isEnabled = false)
-      assertThat(send(isWatched = true, refused)).isEqualTo(ShowlyError.WatchNotSyncedError)
+      assertThat(send(isWatched = true, refused)).isNull()
       assertThat(posts).isEqualTo(1)
     }
 }

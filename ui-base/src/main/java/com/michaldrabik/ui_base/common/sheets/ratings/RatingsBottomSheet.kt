@@ -94,10 +94,10 @@ class RatingsBottomSheet : BaseBottomSheetFragment(R.layout.view_rate_sheet) {
           viewRateSheetProgress.visibleIf(it)
           viewRateSheetSaveButton.visibleIf(!it, gone = false)
           viewRateSheetRemoveButton.visibleIf(!it, gone = false)
-          starsViews.forEach { view -> view.isEnabled = !it }
+          starsViews.forEach { view -> view.isEnabled = !it && isWatched }
         }
         rating?.let {
-          viewRateSheetSaveButton.isEnabled = true
+          viewRateSheetSaveButton.isEnabled = isWatched
           if (isLoading != true) {
             viewRateSheetRemoveButton.visibleIf(it != TraktRating.EMPTY)
           }

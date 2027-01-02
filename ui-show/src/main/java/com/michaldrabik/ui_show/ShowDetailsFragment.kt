@@ -238,7 +238,7 @@ class ShowDetailsFragment : BaseFragment<ShowDetailsViewModel>(R.layout.fragment
           showDetailsManageListsLabel.text = text
         }
         image?.let { renderImage(it) }
-        ratingState?.let { renderRating(it) }
+        ratingState?.let { renderRating(it, isWatched) }
       }
     }
   }
@@ -315,9 +315,12 @@ class ShowDetailsFragment : BaseFragment<ShowDetailsViewModel>(R.layout.fragment
     binding.showDetailsExtraInfo.text = extraInfoText
   }
 
-  private fun renderRating(rating: RatingState) {
+  private fun renderRating(
+    rating: RatingState,
+    isWatched: Boolean,
+  ) {
     with(binding.showDetailsActions.rateChip) {
-      isEnabled = rating.rateLoading == false
+      isEnabled = rating.rateLoading == false && rating.isRateAllowed(isWatched)
       alpha = if (isEnabled) 1.0F else 0.35F
 
       text = if (rating.hasRating()) {

@@ -36,6 +36,12 @@ class RatingsSeasonCase @Inject constructor(
       }
     }
 
+  suspend fun isWatched(idTrakt: IdTrakt): Boolean =
+    withContext(dispatchers.IO) {
+      val season = Season.EMPTY.copy(ids = Ids.EMPTY.copy(trakt = idTrakt))
+      ratingsRepository.shows.isWatched(season)
+    }
+
   suspend fun saveRating(
     idTrakt: IdTrakt,
     rating: Int,

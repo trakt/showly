@@ -13,7 +13,9 @@ import com.michaldrabik.data_remote.trakt.model.RatingSyncResult
 import com.michaldrabik.repository.common.BaseMockTest
 import com.michaldrabik.repository.movies.ratings.MoviesRatingsRepository
 import com.michaldrabik.repository.ratings.WatchedRatingSender
+import com.michaldrabik.repository.settings.SettingsRepository
 import com.michaldrabik.ui_model.IdTrakt
+import com.michaldrabik.ui_model.Settings
 import io.mockk.Runs
 import io.mockk.coEvery
 import io.mockk.coVerify
@@ -31,6 +33,7 @@ class MoviesRatingsRepositoryTest : BaseMockTest() {
   @MockK lateinit var traktApi: AuthorizedTraktRemoteDataSource
   @MockK lateinit var ratingsDao: RatingsDao
   @MockK lateinit var myMoviesDao: MyMoviesDao
+  @MockK lateinit var settingsRepository: SettingsRepository
 
   private lateinit var SUT: MoviesRatingsRepository
 
@@ -44,7 +47,7 @@ class MoviesRatingsRepositoryTest : BaseMockTest() {
     coEvery { ratingsDao.replace(any()) } just Runs
     coEvery { myMoviesDao.checkExists(1) } returns false
 
-    SUT = MoviesRatingsRepository(mockk(), traktApi, database, mappers, WatchedRatingSender(mockk()))
+    SUT = MoviesRatingsRepository(mockk(), traktApi, database, mappers, WatchedRatingSender(settingsRepository))
   }
 
   private fun givenResponse(notWatched: List<RatingSyncItem>) {
@@ -71,6 +74,18 @@ class MoviesRatingsRepositoryTest : BaseMockTest() {
 
       assertThat(error).isEqualTo(ShowlyError.NotWatchedError)
       coVerify(exactly = 0) { ratingsDao.replace(any()) }
+    }
+
+  @Test
+  fun `Should store the rating when Trakt refuses it but the movie is watched locally`() =
+    runTest {
+      givenResponse(notWatched = listOf(RatingSyncItem(Ids(1, null, null, null, null, null))))
+      coEvery { myMoviesDao.checkExists(1) } returns true
+      coEvery { settingsRepository.load() } returns Settings.createInitial()
+
+      SUT.addRating(movie, rating = 8, withSync = true)
+
+      coVerify(exactly = 1) { ratingsDao.replace(any()) }
     }
 
   @Test

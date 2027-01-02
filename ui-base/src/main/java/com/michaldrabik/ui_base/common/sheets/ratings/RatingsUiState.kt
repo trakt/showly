@@ -5,4 +5,5 @@ import com.michaldrabik.ui_model.TraktRating
 data class RatingsUiState(
   val isLoading: Boolean? = null,
   val rating: TraktRating? = null,
+  val isWatched: Boolean = false,
 )

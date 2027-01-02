@@ -6,7 +6,6 @@ import com.michaldrabik.common.errors.ErrorHelper
 import com.michaldrabik.common.errors.ShowlyError.CoroutineCancellation
 import com.michaldrabik.common.errors.ShowlyError.NotWatchedError
 import com.michaldrabik.common.errors.ShowlyError.UnauthorizedError
-import com.michaldrabik.common.errors.ShowlyError.WatchNotSyncedError
 import com.michaldrabik.ui_base.R
 import com.michaldrabik.ui_base.common.sheets.ratings.RatingsBottomSheet.Options.Operation
 import com.michaldrabik.ui_base.common.sheets.ratings.RatingsBottomSheet.Options.Type
@@ -39,6 +38,7 @@ class RatingsSheetViewModel @Inject constructor(
 
   private val loadingState = MutableStateFlow(false)
   private val ratingState = MutableStateFlow<TraktRating?>(null)
+  private val watchedState = MutableStateFlow(false)
 
   fun loadRating(
     idTrakt: IdTrakt,
@@ -46,6 +46,12 @@ class RatingsSheetViewModel @Inject constructor(
   ) {
     viewModelScope.launch {
       try {
+        watchedState.value = when (type) {
+          Type.SHOW -> showRatingsCase.isWatched(idTrakt)
+          Type.MOVIE -> movieRatingsCase.isWatched(idTrakt)
+          Type.EPISODE -> episodeRatingsCase.isWatched(idTrakt)
+          Type.SEASON -> seasonRatingsCase.isWatched(idTrakt)
+        }
         val rating = when (type) {
           Type.SHOW -> showRatingsCase.loadRating(idTrakt)
           Type.MOVIE -> movieRatingsCase.loadRating(idTrakt)
@@ -109,7 +115,6 @@ class RatingsSheetViewModel @Inject constructor(
       is CoroutineCancellation -> throw error
       is UnauthorizedError -> messageChannel.send(MessageEvent.Error(R.string.errorTraktAuthorization))
       is NotWatchedError -> messageChannel.send(MessageEvent.Error(R.string.errorRateNotWatched))
-      is WatchNotSyncedError -> messageChannel.send(MessageEvent.Error(R.string.errorRateWatchNotSynced))
       else -> messageChannel.send(MessageEvent.Error(R.string.errorGeneral))
     }
   }
@@ -117,10 +122,12 @@ class RatingsSheetViewModel @Inject constructor(
   val uiState = combine(
     loadingState,
     ratingState,
-  ) { s1, s2 ->
+    watchedState,
+  ) { s1, s2, s3 ->
     RatingsUiState(
       isLoading = s1,
       rating = s2,
+      isWatched = s3,
     )
   }.stateIn(
     scope = viewModelScope,

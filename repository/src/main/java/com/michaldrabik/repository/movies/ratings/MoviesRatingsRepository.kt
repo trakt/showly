@@ -69,6 +69,8 @@ class MoviesRatingsRepository @Inject constructor(
     }
   }
 
+  suspend fun isWatched(movie: Movie): Boolean = localSource.myMovies.checkExists(movie.traktId)
+
   suspend fun addRating(
     movie: Movie,
     rating: Int,
@@ -77,7 +79,7 @@ class MoviesRatingsRepository @Inject constructor(
     val ratedAt = nowUtc()
     if (withSync) {
       ratingSender.send(
-        isWatchedLocally = { localSource.myMovies.checkExists(movie.traktId) },
+        isWatchedLocally = { isWatched(movie) },
         postRating = {
           remoteSource.postRating(
             mappers.movie.toNetwork(movie),
