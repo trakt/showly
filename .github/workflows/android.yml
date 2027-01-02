@@ -13,7 +13,7 @@ jobs:
         uses: actions/checkout@v6
 
       - name: Run ktlint
-        run: curl -sSLO https://github.com/pinterest/ktlint/releases/download/1.5.0/ktlint && chmod a+x ktlint && ./ktlint
+        run: curl -sSLO https://github.com/pinterest/ktlint/releases/download/2.0.0/ktlint && chmod a+x ktlint && ./ktlint
 
   verify-tests:
     runs-on: ubuntu-latest

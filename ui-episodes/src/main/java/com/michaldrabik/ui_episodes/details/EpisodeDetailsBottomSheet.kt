@@ -217,7 +217,9 @@ class EpisodeDetailsBottomSheet : BaseBottomSheetFragment(R.layout.view_episode_
           episodeDetailsRateProgress.visibleIf(state.rateLoading == true)
           episodeDetailsRateButton.visibleIf(state.rateLoading == false, gone = false)
           episodeDetailsRateButton.isEnabled =
-            state.rateLoading == false && !isCommentsLoading && state.isRateAllowed(isWatched)
+            state.rateLoading == false &&
+            !isCommentsLoading &&
+            state.isRateAllowed(isWatched)
           episodeDetailsRateButton.alpha = if (state.isRateAllowed(isWatched)) 1.0F else 0.35F
           episodeDetailsRateButton.onClick { openRateDialog() }
           if (state.hasRating()) {
