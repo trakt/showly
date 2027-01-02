@@ -299,13 +299,19 @@ class MovieDetailsFragment : BaseFragment<MovieDetailsViewModel>(R.layout.fragme
   ) {
     val country = if (movie.country.isNotBlank()) String.format(ENGLISH, "(%s)", movie.country) else ""
     val releaseDate = when {
-      movie.released != null -> String.format(
-        ENGLISH,
-        "%s",
-        meta?.dateFormat?.format(movie.released)?.capitalizeWords(),
-      )
-      movie.year > 0 -> movie.year.toString()
-      else -> ""
+      movie.released != null -> {
+        String.format(
+          ENGLISH,
+          "%s",
+          meta?.dateFormat?.format(movie.released)?.capitalizeWords(),
+        )
+      }
+      movie.year > 0 -> {
+        movie.year.toString()
+      }
+      else -> {
+        ""
+      }
     }
     val genres = movie.genres
       .take(5)

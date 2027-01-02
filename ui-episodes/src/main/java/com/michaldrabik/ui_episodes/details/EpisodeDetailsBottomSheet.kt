@@ -132,12 +132,16 @@ class EpisodeDetailsBottomSheet : BaseBottomSheetFragment(R.layout.view_episode_
     binding.run {
       val (showIds, episode, _, isWatched, showTabs) = options
       episodeDetailsTitle.text = when (episode.title) {
-        "Episode ${episode.number}" -> String.format(
-          ENGLISH,
-          requireContext().getString(R.string.textEpisode),
-          episode.number,
-        )
-        else -> episode.title
+        "Episode ${episode.number}" -> {
+          String.format(
+            ENGLISH,
+            requireContext().getString(R.string.textEpisode),
+            episode.number,
+          )
+        }
+        else -> {
+          episode.title
+        }
       }
       episodeDetailsOverview.text = episode.overview.ifBlank { getString(R.string.textNoDescription) }
       episodeDetailsRatingLayout.visibleIf(episode.votes > 0)
@@ -452,11 +456,15 @@ class EpisodeDetailsBottomSheet : BaseBottomSheetFragment(R.layout.view_episode_
       }
     }
     val bundle = when {
-      comment != null -> bundleOf(
-        ARG_COMMENT_ID to comment.getReplyId(),
-        ARG_REPLY_USER to comment.user.username,
-      )
-      else -> bundleOf(ARG_EPISODE_ID to options.episode.ids.trakt.id)
+      comment != null -> {
+        bundleOf(
+          ARG_COMMENT_ID to comment.getReplyId(),
+          ARG_REPLY_USER to comment.user.username,
+        )
+      }
+      else -> {
+        bundleOf(ARG_EPISODE_ID to options.episode.ids.trakt.id)
+      }
     }
     navigateTo(R.id.actionEpisodeDetailsDialogToPostComment, bundle)
   }
