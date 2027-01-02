@@ -1,3 +1,2 @@
-* Refreshed bottom menu design
-* Stability fixes for widgets, sorting and app shortcuts
-* Dependencies and libraries updates
+* Widgets show correct posters and mark items as watched faster
+* Ratings can be added only to watched items
