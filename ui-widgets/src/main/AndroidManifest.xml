@@ -9,7 +9,7 @@
       />
 
     <service
-      android:name="com.michaldrabik.ui_widgets.progress.ProgressWidgetEpisodeCheckService"
+      android:name="com.michaldrabik.ui_widgets.WidgetPostersService"
       android:exported="true"
       android:permission="android.permission.BIND_JOB_SERVICE"
       />
@@ -17,12 +17,6 @@
     <service
       android:name="com.michaldrabik.ui_widgets.progress_movies.ProgressMoviesWidgetService"
       android:permission="android.permission.BIND_REMOTEVIEWS"
-      />
-
-    <service
-      android:name="com.michaldrabik.ui_widgets.progress_movies.ProgressMoviesWidgetCheckService"
-      android:exported="true"
-      android:permission="android.permission.BIND_JOB_SERVICE"
       />
 
     <service
