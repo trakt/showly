@@ -19,10 +19,13 @@ import com.michaldrabik.common.Config
 import com.michaldrabik.common.Mode
 import com.michaldrabik.ui_base.utilities.extensions.dimenToPx
 import com.michaldrabik.ui_model.CalendarMode
+import com.michaldrabik.ui_progress_movies.calendar.cases.items.CalendarMoviesFutureCase
+import com.michaldrabik.ui_progress_movies.calendar.cases.items.CalendarMoviesRecentsCase
 import com.michaldrabik.ui_widgets.BaseWidgetProvider
 import com.michaldrabik.ui_widgets.R
 import dagger.hilt.android.AndroidEntryPoint
 import timber.log.Timber
+import javax.inject.Inject
 
 @AndroidEntryPoint
 class CalendarMoviesWidgetProvider : BaseWidgetProvider() {
@@ -42,6 +45,9 @@ class CalendarMoviesWidgetProvider : BaseWidgetProvider() {
     }
   }
 
+  @Inject lateinit var calendarFutureCase: CalendarMoviesFutureCase
+  @Inject lateinit var calendarRecentsCase: CalendarMoviesRecentsCase
+
   override fun getLayoutResId(): Int {
     val isLight = settingsRepository.widgets.widgetsTheme == MODE_NIGHT_NO
     return when {
@@ -50,16 +56,7 @@ class CalendarMoviesWidgetProvider : BaseWidgetProvider() {
     }
   }
 
-  override fun onUpdate(
-    context: Context,
-    appWidgetManager: AppWidgetManager,
-    appWidgetIds: IntArray?,
-  ) {
-    super.onUpdate(context, appWidgetManager, appWidgetIds)
-    appWidgetIds?.forEach { updateWidget(context, appWidgetManager, it) }
-  }
-
-  private fun updateWidget(
+  override fun updateWidget(
     context: Context,
     appWidgetManager: AppWidgetManager,
     widgetId: Int,
@@ -72,7 +69,6 @@ class CalendarMoviesWidgetProvider : BaseWidgetProvider() {
     }
 
     val remoteViews = RemoteViews(context.packageName, getLayoutResId()).apply {
-      setRemoteAdapter(R.id.calendarWidgetMoviesList, intent)
       setEmptyView(R.id.calendarWidgetMoviesList, R.id.calendarWidgetMoviesEmptyView)
 
       val paddingTop = if (settings.widgetsShowLabel) context.dimenToPx(R.dimen.widgetPaddingTop) else spaceTiny
@@ -118,7 +114,7 @@ class CalendarMoviesWidgetProvider : BaseWidgetProvider() {
 
     val modeClickIntent = PendingIntent.getBroadcast(
       context,
-      2,
+      widgetId,
       Intent(ACTION_CLICK).apply {
         setClass(context, this@CalendarMoviesWidgetProvider.javaClass)
         putExtra(EXTRA_MODE_CLICK, true)
@@ -131,8 +127,20 @@ class CalendarMoviesWidgetProvider : BaseWidgetProvider() {
     val listIntent = PendingIntent.getBroadcast(context, 0, listClickIntent, FLAG_MUTABLE or FLAG_UPDATE_CURRENT)
     remoteViews.setPendingIntentTemplate(R.id.calendarWidgetMoviesList, listIntent)
 
-    appWidgetManager.updateAppWidget(widgetId, remoteViews)
-    appWidgetManager.notifyAppWidgetViewDataChanged(widgetId, R.id.calendarWidgetMoviesList)
+    updateWidgetList(
+      appWidgetManager = appWidgetManager,
+      widgetId = widgetId,
+      remoteViews = remoteViews,
+      listViewId = R.id.calendarWidgetMoviesList,
+      serviceIntent = intent,
+      viewsFactory = CalendarMoviesWidgetViewsFactory(
+        widgetId,
+        context.applicationContext,
+        calendarFutureCase,
+        calendarRecentsCase,
+        settingsRepository,
+      ),
+    )
   }
 
   private fun toggleCalendarMode(widgetId: Int) {

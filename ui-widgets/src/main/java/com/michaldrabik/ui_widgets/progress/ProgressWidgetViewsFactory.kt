@@ -6,21 +6,19 @@ import android.os.Bundle
 import android.view.View.GONE
 import android.view.View.VISIBLE
 import android.widget.RemoteViews
-import android.widget.RemoteViewsService
 import androidx.appcompat.app.AppCompatDelegate.MODE_NIGHT_NO
-import com.bumptech.glide.Glide
-import com.bumptech.glide.load.resource.bitmap.CenterCrop
-import com.bumptech.glide.load.resource.bitmap.RoundedCorners
+import com.michaldrabik.common.Mode
 import com.michaldrabik.repository.settings.SettingsRepository
 import com.michaldrabik.ui_base.utilities.DurationPrinter
 import com.michaldrabik.ui_base.utilities.extensions.dimenToPx
 import com.michaldrabik.ui_base.utilities.extensions.replace
-import com.michaldrabik.ui_model.ImageStatus
 import com.michaldrabik.ui_model.Season
 import com.michaldrabik.ui_progress.progress.cases.ProgressItemsCase
 import com.michaldrabik.ui_progress.progress.recycler.ProgressListItem
 import com.michaldrabik.ui_widgets.BaseWidgetProvider.Companion.EXTRA_SHOW_ID
+import com.michaldrabik.ui_widgets.BaseWidgetViewsFactory
 import com.michaldrabik.ui_widgets.R
+import com.michaldrabik.ui_widgets.WidgetPostersService
 import com.michaldrabik.ui_widgets.progress.ProgressWidgetProvider.Companion.EXTRA_EPISODE_ID
 import com.michaldrabik.ui_widgets.progress.ProgressWidgetProvider.Companion.EXTRA_SEASON_ID
 import kotlinx.coroutines.runBlocking
@@ -28,30 +26,31 @@ import java.util.Locale.ENGLISH
 import kotlin.math.roundToInt
 
 class ProgressWidgetViewsFactory(
-  private val context: Context,
+  context: Context,
   private val itemsCase: ProgressItemsCase,
   private val settingsRepository: SettingsRepository,
-) : RemoteViewsService.RemoteViewsFactory {
+) : BaseWidgetViewsFactory(context) {
 
-  private val imageCorner by lazy { context.dimenToPx(R.dimen.mediaTileCorner) }
-  private val imageWidth by lazy { context.dimenToPx(R.dimen.widgetImageWidth) }
-  private val imageHeight by lazy { context.dimenToPx(R.dimen.widgetImageHeight) }
   private val checkWidth by lazy { context.dimenToPx(R.dimen.widgetCheckButtonWidth) }
   private val spaceMedium by lazy { context.dimenToPx(R.dimen.spaceMedium) }
   private val adapterItems by lazy { mutableListOf<ProgressListItem>() }
   private val durationPrinter by lazy { DurationPrinter(context.applicationContext) }
 
-  override fun onDataSetChanged() {
-    try {
-      runBlocking {
-        val items = itemsCase
-          .loadWidgetItems()
-          .filterNot { it is ProgressListItem.Filters }
-        adapterItems.replace(items)
-      }
-    } catch (_: InterruptedException) {
-      Thread.currentThread().interrupt()
+  override fun loadItems() {
+    runBlocking {
+      val items = itemsCase
+        .loadWidgetItems()
+        .filterNot { it is ProgressListItem.Filters }
+      adapterItems.replace(items)
     }
+  }
+
+  override fun loadMissingPosters() {
+    WidgetPostersService.initialize(
+      context = context,
+      mode = Mode.SHOWS,
+      ids = adapterItems.filterIsInstance<ProgressListItem.Episode>().map { it.show.ids },
+    )
   }
 
   override fun getViewAt(position: Int) =
@@ -84,7 +83,6 @@ class ProgressWidgetViewsFactory(
     }
     val progressText =
       String.format(ENGLISH, "%d/%d (%d%%)", item.watchedCount, item.totalCount, percent)
-    val imageUrl = item.image.fullFileUrl
     val hasAired = item.episode?.hasAired(item.season ?: Season.EMPTY) == true
     val subtitle2 = when {
       item.episode?.title?.isBlank() == true -> {
@@ -155,30 +153,11 @@ class ProgressWidgetViewsFactory(
       setOnClickFillInIntent(R.id.progressWidgetItemCheckButton, checkFillIntent)
     }
 
-    if (item.image.status != ImageStatus.AVAILABLE) {
-      remoteView.setViewVisibility(R.id.progressWidgetItemImage, GONE)
-      remoteView.setViewVisibility(R.id.progressWidgetItemPlaceholder, VISIBLE)
-      return remoteView
-    }
-
-    try {
-      remoteView.setViewVisibility(R.id.progressWidgetItemImage, GONE)
-      remoteView.setViewVisibility(R.id.progressWidgetItemPlaceholder, GONE)
-
-      val bitmap = Glide
-        .with(context)
-        .asBitmap()
-        .load(imageUrl)
-        .transform(CenterCrop(), RoundedCorners(imageCorner))
-        .submit(imageWidth, imageHeight)
-        .get()
-
-      remoteView.setImageViewBitmap(R.id.progressWidgetItemImage, bitmap)
-      remoteView.setViewVisibility(R.id.progressWidgetItemImage, VISIBLE)
-    } catch (t: Throwable) {
-      remoteView.setViewVisibility(R.id.progressWidgetItemImage, GONE)
-      remoteView.setViewVisibility(R.id.progressWidgetItemPlaceholder, VISIBLE)
-    }
+    remoteView.setPoster(
+      image = item.image,
+      imageViewId = R.id.progressWidgetItemImage,
+      placeholderViewId = R.id.progressWidgetItemPlaceholder,
+    )
 
     return remoteView
   }
@@ -206,15 +185,7 @@ class ProgressWidgetViewsFactory(
 
   override fun getItemId(position: Int) = adapterItems.getOrNull(position)?.show?.traktId ?: position.toLong()
 
-  override fun getLoadingView() = RemoteViews(context.packageName, R.layout.widget_loading_item)
-
   override fun getCount() = adapterItems.size
 
-  override fun hasStableIds() = true
-
   override fun getViewTypeCount() = 4
-
-  override fun onCreate() = Unit
-
-  override fun onDestroy() = Unit
 }

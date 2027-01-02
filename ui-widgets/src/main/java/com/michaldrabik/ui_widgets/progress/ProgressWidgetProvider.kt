@@ -19,12 +19,18 @@ import android.view.View.VISIBLE
 import android.widget.RemoteViews
 import androidx.appcompat.app.AppCompatDelegate.MODE_NIGHT_NO
 import com.michaldrabik.common.Config.HOST_ACTIVITY_NAME
+import com.michaldrabik.repository.EpisodesManager
+import com.michaldrabik.ui_base.Logger
+import com.michaldrabik.ui_base.common.WidgetsProvider
+import com.michaldrabik.ui_base.trakt.quicksync.QuickSyncManager
 import com.michaldrabik.ui_base.utilities.extensions.dimenToPx
 import com.michaldrabik.ui_model.IdTrakt
+import com.michaldrabik.ui_progress.progress.cases.ProgressItemsCase
 import com.michaldrabik.ui_widgets.BaseWidgetProvider
 import com.michaldrabik.ui_widgets.R
 import dagger.hilt.android.AndroidEntryPoint
 import timber.log.Timber
+import javax.inject.Inject
 
 @AndroidEntryPoint
 class ProgressWidgetProvider : BaseWidgetProvider() {
@@ -46,6 +52,10 @@ class ProgressWidgetProvider : BaseWidgetProvider() {
     }
   }
 
+  @Inject lateinit var progressItemsCase: ProgressItemsCase
+  @Inject lateinit var episodesManager: EpisodesManager
+  @Inject lateinit var quickSyncManager: QuickSyncManager
+
   override fun getLayoutResId(): Int {
     val isLight = settingsRepository.widgets.widgetsTheme == MODE_NIGHT_NO
     return when {
@@ -54,16 +64,7 @@ class ProgressWidgetProvider : BaseWidgetProvider() {
     }
   }
 
-  override fun onUpdate(
-    context: Context,
-    appWidgetManager: AppWidgetManager,
-    appWidgetIds: IntArray?,
-  ) {
-    super.onUpdate(context, appWidgetManager, appWidgetIds)
-    appWidgetIds?.forEach { updateWidget(context, appWidgetManager, it) }
-  }
-
-  private fun updateWidget(
+  override fun updateWidget(
     context: Context,
     appWidgetManager: AppWidgetManager,
     widgetId: Int,
@@ -74,7 +75,6 @@ class ProgressWidgetProvider : BaseWidgetProvider() {
     }
 
     val remoteViews = RemoteViews(context.packageName, getLayoutResId()).apply {
-      setRemoteAdapter(R.id.progressWidgetList, intent)
       setEmptyView(R.id.progressWidgetList, R.id.progressWidgetEmptyView)
 
       val spaceTiny = context.dimenToPx(R.dimen.spaceTiny)
@@ -107,8 +107,18 @@ class ProgressWidgetProvider : BaseWidgetProvider() {
     )
     remoteViews.setPendingIntentTemplate(R.id.progressWidgetList, showDetailsPendingIntent)
 
-    appWidgetManager.updateAppWidget(widgetId, remoteViews)
-    appWidgetManager.notifyAppWidgetViewDataChanged(widgetId, R.id.progressWidgetList)
+    updateWidgetList(
+      appWidgetManager = appWidgetManager,
+      widgetId = widgetId,
+      remoteViews = remoteViews,
+      listViewId = R.id.progressWidgetList,
+      serviceIntent = intent,
+      viewsFactory = ProgressWidgetViewsFactory(
+        context.applicationContext,
+        progressItemsCase,
+        settingsRepository,
+      ),
+    )
   }
 
   override fun onReceive(
@@ -122,12 +132,7 @@ class ProgressWidgetProvider : BaseWidgetProvider() {
           val episodeId = intent.getLongExtra(EXTRA_EPISODE_ID, -1L)
           val seasonId = intent.getLongExtra(EXTRA_SEASON_ID, -1L)
           val showId = intent.getLongExtra(EXTRA_SHOW_ID, -1L)
-          ProgressWidgetEpisodeCheckService.initialize(
-            context.applicationContext,
-            episodeId,
-            seasonId,
-            IdTrakt(showId),
-          )
+          launchAsync { setEpisodeWatched(context, episodeId, seasonId, showId) }
         }
         intent.extras?.containsKey(EXTRA_SHOW_ID) == true -> {
           val showId = intent.getLongExtra(EXTRA_SHOW_ID, -1L)
@@ -141,5 +146,24 @@ class ProgressWidgetProvider : BaseWidgetProvider() {
         }
       }
     }
+  }
+
+  private suspend fun setEpisodeWatched(
+    context: Context,
+    episodeId: Long,
+    seasonId: Long,
+    showId: Long,
+  ) {
+    if (episodeId == -1L || seasonId == -1L || showId == -1L) {
+      Logger.record(Throwable("Invalid ID."), "ProgressWidgetProvider::setEpisodeWatched()")
+      return
+    }
+    episodesManager.setEpisodeWatched(episodeId, seasonId, IdTrakt(showId), null)
+    quickSyncManager.scheduleEpisodes(
+      showId = showId,
+      episodesIds = listOf(episodeId),
+      customDate = null,
+    )
+    (context.applicationContext as WidgetsProvider).requestShowsWidgetsUpdate()
   }
 }

@@ -15,12 +15,17 @@ import android.view.View.VISIBLE
 import android.widget.RemoteViews
 import androidx.appcompat.app.AppCompatDelegate.MODE_NIGHT_NO
 import com.michaldrabik.common.Config
+import com.michaldrabik.ui_base.Logger
+import com.michaldrabik.ui_base.common.WidgetsProvider
 import com.michaldrabik.ui_base.utilities.extensions.dimenToPx
 import com.michaldrabik.ui_model.IdTrakt
+import com.michaldrabik.ui_progress_movies.progress.cases.ProgressMoviesItemsCase
+import com.michaldrabik.ui_progress_movies.main.cases.ProgressMoviesMainCase
 import com.michaldrabik.ui_widgets.BaseWidgetProvider
 import com.michaldrabik.ui_widgets.R
 import dagger.hilt.android.AndroidEntryPoint
 import timber.log.Timber
+import javax.inject.Inject
 
 @AndroidEntryPoint
 class ProgressMoviesWidgetProvider : BaseWidgetProvider() {
@@ -42,6 +47,9 @@ class ProgressMoviesWidgetProvider : BaseWidgetProvider() {
     }
   }
 
+  @Inject lateinit var progressMoviesItemsCase: ProgressMoviesItemsCase
+  @Inject lateinit var progressMoviesMainCase: ProgressMoviesMainCase
+
   override fun getLayoutResId(): Int {
     val isLight = settingsRepository.widgets.widgetsTheme == MODE_NIGHT_NO
     return when {
@@ -50,16 +58,7 @@ class ProgressMoviesWidgetProvider : BaseWidgetProvider() {
     }
   }
 
-  override fun onUpdate(
-    context: Context,
-    appWidgetManager: AppWidgetManager,
-    appWidgetIds: IntArray?,
-  ) {
-    super.onUpdate(context, appWidgetManager, appWidgetIds)
-    appWidgetIds?.forEach { updateWidget(context, appWidgetManager, it) }
-  }
-
-  private fun updateWidget(
+  override fun updateWidget(
     context: Context,
     appWidgetManager: AppWidgetManager,
     widgetId: Int,
@@ -70,7 +69,6 @@ class ProgressMoviesWidgetProvider : BaseWidgetProvider() {
     }
 
     val remoteViews = RemoteViews(context.packageName, getLayoutResId()).apply {
-      setRemoteAdapter(R.id.progressWidgetMoviesList, intent)
       setEmptyView(R.id.progressWidgetMoviesList, R.id.progressWidgetMoviesEmptyView)
 
       val spaceTiny = context.dimenToPx(R.dimen.spaceTiny)
@@ -99,8 +97,18 @@ class ProgressMoviesWidgetProvider : BaseWidgetProvider() {
     val listIntent = PendingIntent.getBroadcast(context, 0, listClickIntent, FLAG_MUTABLE or FLAG_UPDATE_CURRENT)
     remoteViews.setPendingIntentTemplate(R.id.progressWidgetMoviesList, listIntent)
 
-    appWidgetManager.updateAppWidget(widgetId, remoteViews)
-    appWidgetManager.notifyAppWidgetViewDataChanged(widgetId, R.id.progressWidgetMoviesList)
+    updateWidgetList(
+      appWidgetManager = appWidgetManager,
+      widgetId = widgetId,
+      remoteViews = remoteViews,
+      listViewId = R.id.progressWidgetMoviesList,
+      serviceIntent = intent,
+      viewsFactory = ProgressMoviesWidgetViewsFactory(
+        context.applicationContext,
+        progressMoviesItemsCase,
+        settingsRepository,
+      ),
+    )
   }
 
   override fun onReceive(
@@ -122,12 +130,21 @@ class ProgressMoviesWidgetProvider : BaseWidgetProvider() {
         }
         intent.extras?.containsKey(EXTRA_CHECK_MOVIE_ID) == true -> {
           val movieId = intent.getLongExtra(EXTRA_CHECK_MOVIE_ID, -1L)
-          ProgressMoviesWidgetCheckService.initialize(
-            context.applicationContext,
-            IdTrakt(movieId),
-          )
+          launchAsync { setMovieWatched(context, movieId) }
         }
       }
     }
+  }
+
+  private suspend fun setMovieWatched(
+    context: Context,
+    movieId: Long,
+  ) {
+    if (movieId == -1L) {
+      Logger.record(Throwable("Invalid ID."), "ProgressMoviesWidgetProvider::setMovieWatched()")
+      return
+    }
+    progressMoviesMainCase.addToMyMovies(IdTrakt(movieId))
+    (context.applicationContext as WidgetsProvider).requestMoviesWidgetsUpdate()
   }
 }

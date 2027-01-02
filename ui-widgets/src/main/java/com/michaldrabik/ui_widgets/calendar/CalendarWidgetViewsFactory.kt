@@ -6,59 +6,56 @@ import android.content.Intent
 import android.view.View.GONE
 import android.view.View.VISIBLE
 import android.widget.RemoteViews
-import android.widget.RemoteViewsService
 import androidx.appcompat.app.AppCompatDelegate.MODE_NIGHT_NO
 import androidx.core.os.bundleOf
-import com.bumptech.glide.Glide
-import com.bumptech.glide.load.resource.bitmap.CenterCrop
-import com.bumptech.glide.load.resource.bitmap.RoundedCorners
 import com.michaldrabik.common.Mode
 import com.michaldrabik.common.extensions.toLocalZone
 import com.michaldrabik.repository.settings.SettingsRepository
 import com.michaldrabik.ui_base.utilities.extensions.capitalizeWords
-import com.michaldrabik.ui_base.utilities.extensions.dimenToPx
 import com.michaldrabik.ui_base.utilities.extensions.replace
 import com.michaldrabik.ui_model.CalendarMode.PRESENT_FUTURE
 import com.michaldrabik.ui_model.CalendarMode.RECENTS
-import com.michaldrabik.ui_model.ImageStatus
 import com.michaldrabik.ui_progress.calendar.cases.items.CalendarFutureCase
 import com.michaldrabik.ui_progress.calendar.cases.items.CalendarRecentsCase
 import com.michaldrabik.ui_progress.calendar.recycler.CalendarListItem
 import com.michaldrabik.ui_widgets.BaseWidgetProvider.Companion.EXTRA_MODE_CLICK
 import com.michaldrabik.ui_widgets.BaseWidgetProvider.Companion.EXTRA_SHOW_ID
+import com.michaldrabik.ui_widgets.BaseWidgetViewsFactory
 import com.michaldrabik.ui_widgets.R
+import com.michaldrabik.ui_widgets.WidgetPostersService
 import kotlinx.coroutines.runBlocking
 import java.util.Locale
 
 class CalendarWidgetViewsFactory(
   private val widgetId: Int,
-  private val context: Context,
+  context: Context,
   private val calendarFutureCase: CalendarFutureCase,
   private val calendarRecentsCase: CalendarRecentsCase,
   private val settingsRepository: SettingsRepository,
-) : RemoteViewsService.RemoteViewsFactory {
+) : BaseWidgetViewsFactory(context) {
 
-  private val imageCorner by lazy { context.dimenToPx(R.dimen.mediaTileCorner) }
-  private val imageWidth by lazy { context.dimenToPx(R.dimen.widgetImageWidth) }
-  private val imageHeight by lazy { context.dimenToPx(R.dimen.widgetImageHeight) }
   private var mode = PRESENT_FUTURE
 
   private val adapterItems = mutableListOf<CalendarListItem>()
 
-  override fun onDataSetChanged() {
-    try {
-      runBlocking {
-        val newMode = settingsRepository.widgets.getWidgetCalendarMode(Mode.SHOWS, widgetId)
-        val items = when (newMode) {
-          PRESENT_FUTURE -> calendarFutureCase.loadItems(withFilters = false)
-          RECENTS -> calendarRecentsCase.loadItems(withFilters = false)
-        }
-        mode = newMode
-        adapterItems.replace(items)
+  override fun loadItems() {
+    runBlocking {
+      val newMode = settingsRepository.widgets.getWidgetCalendarMode(Mode.SHOWS, widgetId)
+      val items = when (newMode) {
+        PRESENT_FUTURE -> calendarFutureCase.loadItems(withFilters = false)
+        RECENTS -> calendarRecentsCase.loadItems(withFilters = false)
       }
-    } catch (_: InterruptedException) {
-      Thread.currentThread().interrupt()
+      mode = newMode
+      adapterItems.replace(items)
     }
+  }
+
+  override fun loadMissingPosters() {
+    WidgetPostersService.initialize(
+      context = context,
+      mode = Mode.SHOWS,
+      ids = adapterItems.filterIsInstance<CalendarListItem.Episode>().map { it.show.ids },
+    )
   }
 
   override fun getViewAt(position: Int) =
@@ -151,30 +148,11 @@ class CalendarWidgetViewsFactory(
       setViewVisibility(R.id.calendarWidgetItemImageBadge, if (item.isWatchlist) VISIBLE else GONE)
     }
 
-    if (item.image.status != ImageStatus.AVAILABLE) {
-      remoteView.setViewVisibility(R.id.calendarWidgetItemImage, GONE)
-      remoteView.setViewVisibility(R.id.calendarWidgetItemPlaceholder, VISIBLE)
-      return remoteView
-    }
-
-    try {
-      remoteView.setViewVisibility(R.id.calendarWidgetItemImage, GONE)
-      remoteView.setViewVisibility(R.id.calendarWidgetItemPlaceholder, GONE)
-
-      val bitmap = Glide
-        .with(context)
-        .asBitmap()
-        .load(item.image.fullFileUrl)
-        .transform(CenterCrop(), RoundedCorners(imageCorner))
-        .submit(imageWidth, imageHeight)
-        .get()
-
-      remoteView.setImageViewBitmap(R.id.calendarWidgetItemImage, bitmap)
-      remoteView.setViewVisibility(R.id.calendarWidgetItemImage, VISIBLE)
-    } catch (t: Throwable) {
-      remoteView.setViewVisibility(R.id.calendarWidgetItemImage, GONE)
-      remoteView.setViewVisibility(R.id.calendarWidgetItemPlaceholder, VISIBLE)
-    }
+    remoteView.setPoster(
+      image = item.image,
+      imageViewId = R.id.calendarWidgetItemImage,
+      placeholderViewId = R.id.calendarWidgetItemPlaceholder,
+    )
 
     return remoteView
   }
@@ -197,15 +175,7 @@ class CalendarWidgetViewsFactory(
 
   override fun getItemId(position: Int) = adapterItems.getOrNull(position)?.show?.traktId ?: position.toLong()
 
-  override fun getLoadingView() = RemoteViews(context.packageName, R.layout.widget_loading_item)
-
   override fun getCount() = adapterItems.size
 
-  override fun hasStableIds() = true
-
   override fun getViewTypeCount() = 4
-
-  override fun onCreate() = Unit
-
-  override fun onDestroy() = Unit
 }
